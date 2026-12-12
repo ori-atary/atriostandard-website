@@ -1,0 +1,19 @@
+---
+// Starlight's own footer, plus one line about the project.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default />
+<p class="atrio-footer">ATRIO is free and open source under the <a href="https://github.com/ori-atary/atrio/blob/main/LICENSE">Apache License 2.0</a>. Created by <a href="https://github.com/ori-atary">Ori Atary</a>. ATRIO is an independent project and is not affiliated with Anthropic; Claude Code is a product of Anthropic.</p>
+
+<style>
+	.atrio-footer {
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		text-align: center;
+	}
+	.atrio-footer a {
+		color: var(--sl-color-gray-2);
+	}
+</style>

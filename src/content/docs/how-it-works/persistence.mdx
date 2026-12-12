@@ -1,0 +1,95 @@
+---
+title: "Persistence"
+description: "How the three leadership roles keep their knowledge across context compactions, and how the organisation recovers from interruptions."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LifecycleDiagram from '../../../components/LifecycleDiagram.astro';
+
+Persistence is one of the central ideas behind ATRIO.
+
+The more a role works with a project, the more it learns about its architecture, decisions, limitations and history. That accumulated understanding is valuable, but it cannot depend entirely on a conversation window.
+
+Individual agent sessions have finite context. The organisation should be able to continue operating beyond those limits.
+
+## The context lifecycle
+
+The [`/compaction-roleopt`](https://github.com/ori-atary/atrio/blob/main/skills/compaction-roleopt/SKILL.md) skill configures a controlled handover and recovery mechanism for the three persistent leadership roles.
+
+The objective is to preserve continuity without requiring the CEO to repeatedly close windows, reconstruct context or initialise replacement sessions.
+
+<LifecycleDiagram />
+
+<Steps>
+
+1. **Role active:** context accumulates.
+2. **55% context use:** avoid starting another long operation.
+3. **60% context use:** prepare a controlled handover. The role preserves its durable state: decisions, tasks, messages and lessons.
+4. **About 65% context use:** automatic compaction.
+5. **Reboot the same role,** within the existing session.
+6. **Reconcile state with project reality.** The role restores its durable state and verifies it against Git, pull requests, CI and the board.
+7. **Check in and resume responsibilities.** The cycle starts again.
+
+</Steps>
+
+## Context resets. Organisational knowledge persists.
+
+Each leadership role periodically preserves its operational
+state, undergoes context compaction, reconstructs its
+understanding and resumes work within the same session.
+
+Thresholds and recovery behaviour depend on the validated
+harness configuration.
+## What survives a handover?
+
+Each persistent role maintains its own durable state file, including relevant:
+
+- Decisions and their recorded locations.
+- Work in progress and assigned agents.
+- Pending communications and acknowledgements.
+- Responsibilities and unresolved issues.
+- Lessons and local operating procedures.
+- Recovery information.
+
+Runtime session ownership is maintained separately from institutional knowledge.
+
+This distinction allows a role's accumulated knowledge to survive even when its underlying session needs to be replaced.
+
+:::note[Where this stands today]
+In the tested cases, the roles keep their knowledge across compaction. There is a known gap after a session is resumed, and a fix is being worked on. See [Platform support and limitations](../../platform-support/).
+:::
+
+The surrounding harness is responsible for supporting the actual persistence behaviour. ATRIO does not assume that every agent environment provides the same guarantees.
+
+See [Harness facts](https://github.com/ori-atary/atrio/blob/main/docs/harness-facts.md) and [Seat files](https://github.com/ori-atary/atrio/blob/main/docs/seat-files.md) for the technical details.
+
+## Coordination and recovery
+
+A persistent agentic organisation is, in practice, a distributed system whose participants are probabilistic reasoning engines.
+
+Sessions can disappear. Messages can be delayed or duplicated. Reviews can become outdated. Multiple agents can operate on shared resources.
+
+ATRIO treats these as engineering problems rather than problems that can always be solved by writing better prompts.
+
+The standard defines mechanisms for:
+
+| Concern                  | Approach                                              |
+| ------------------------ | ----------------------------------------------------- |
+| Role ownership           | Explicit session identity and seat generations.       |
+| Concurrent state updates | Separate, single-writer role state files.             |
+| Lost messages            | Durable records and acknowledgement mechanisms.       |
+| Duplicate instructions   | Unique message identities and deduplication.          |
+| Stale sessions           | Session-aware guards where available.                 |
+| Interrupted work         | Recovery through actual repository and project state. |
+| Outdated reviews         | Commit-bound review evidence and integration checks.  |
+| Institutional learning   | Controlled updates to local procedures and lessons.   |
+
+These mechanisms have different levels of enforcement depending on the installation and project configuration.
+
+Lessons from previous work can improve local operating procedures. However, agents cannot independently relax the governing rules under which they operate.
+
+The intention is for the organisation to become more capable over time without becoming increasingly complicated.
+
+---
+
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>

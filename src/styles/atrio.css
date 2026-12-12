@@ -1,0 +1,132 @@
+/* ATRIO colours, taken from the diagrams in the ATRIO README:
+   human gold, leadership blue, review green. */
+:root {
+	--atrio-human: #7a5a1e;
+	--atrio-leader: #173c59;
+	--atrio-agent: #263747;
+	--atrio-review: #225744;
+}
+
+/* Dark mode (Starlight's default) */
+:root {
+	--sl-color-accent-low: #10283b;
+	--sl-color-accent: #3f8fc4;
+	--sl-color-accent-high: #bfe0f5;
+}
+
+/* Light mode */
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3e8f6;
+	--sl-color-accent: #1d5b87;
+	--sl-color-accent-high: #0f2c42;
+}
+
+/* Home page */
+.hero h1 {
+	font-size: clamp(2.1rem, 5vw, 3.4rem);
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+@media (max-width: 50rem) {
+	.atrio-strap {
+		font-size: var(--sl-text-xl);
+	}
+}
+/* The three tiles under that line sit in one row on wide screens. */
+@media (min-width: 72rem) {
+	.atrio-pillars .card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.hero .tagline {
+	font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+	max-width: 42rem;
+}
+
+.atrio-figure {
+	margin: 2rem 0 1rem;
+}
+.atrio-figure svg {
+	width: 100%;
+	height: auto;
+	max-width: 46rem;
+	display: block;
+	margin-inline: auto;
+}
+.atrio-figure figcaption {
+	text-align: center;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+	margin-top: 0.5rem;
+}
+
+.atrio-lead {
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-white);
+}
+
+.atrio-pullquote {
+	margin: 1rem 0;
+	border-inline-start: 4px solid var(--atrio-human);
+	padding: 0.25rem 0 0.25rem 1.25rem;
+	font-size: var(--sl-text-xl);
+	line-height: 1.45;
+	color: var(--sl-color-white);
+	font-style: italic;
+}
+:root[data-theme='light'] .atrio-pullquote {
+	margin: 1rem 0;
+	border-inline-start-color: #b78b42;
+}
+
+.atrio-cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+/* The line under the positioning statement on the home page. */
+.atrio-strap {
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	color: var(--sl-color-white);
+	text-align: center;
+	margin-block: 0 1.5rem;
+	letter-spacing: -0.01em;
+}
+@media (max-width: 50rem) {
+	.atrio-strap {
+		font-size: var(--sl-text-xl);
+	}
+}
+/* The three tiles under that line sit in one row on wide screens. */
+@media (min-width: 72rem) {
+	.atrio-pillars .card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* The story illustration on "The organisation". */
+.atrio-story {
+	margin-inline: auto;
+	text-align: center;
+	max-width: 280px;
+}
+.atrio-story img {
+	margin-inline: auto;
+}
+.atrio-story figcaption {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	margin-top: 0.5rem;
+}
+
+/* Keep the hero picture modest on phones, so the headline stays near the top. */
+@media (max-width: 50rem) {
+	.hero > img,
+	.hero img {
+		max-width: 12rem;
+		margin-inline: auto;
+	}
+}

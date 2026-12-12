@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+# A checkout of the ATRIO repository, made by scripts/sync-atrio.mjs
+.atrio/
+# Pages generated from the ATRIO repository at build time (see scripts/sync-atrio.mjs)
+src/content/docs/standard.md
+src/content/docs/reference/adopting.md
+src/content/docs/reference/migrating-from-ceo-trio.md
+src/content/docs/getting-started.md
