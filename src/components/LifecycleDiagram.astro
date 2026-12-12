@@ -1,0 +1,92 @@
+---
+// The context lifecycle of a persistent role, drawn from the diagram in the ATRIO README. Hand-drawn SVG, so it needs no script.
+---
+
+<figure class="atrio-figure">
+	<svg class="dg" style="max-width: 34rem" viewBox="0 0 546 512" role="img" aria-labelledby="life-title life-desc" xmlns="http://www.w3.org/2000/svg">
+		<title id="life-title">The context lifecycle of a persistent role</title>
+		<desc id="life-desc">A role works and its context accumulates. At 55% context use it avoids starting another long operation. At 60% it prepares a controlled handover and preserves its durable state: decisions, tasks, messages and lessons. At about 65% the context is compacted automatically. The same role reboots within the existing session, restores its durable state, verifies it against project reality (Git, pull requests, CI and the board), checks in and resumes its responsibilities. Then the cycle starts again.</desc>
+		<defs>
+			<marker id="life-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="dg-head"></path>
+			</marker>
+		</defs>
+		<path d="M170.0,60 V80" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M170.0,132 V152" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M170.0,204 V224" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M170.0,276 V296" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M170.0,348 V368" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M170.0,420 V440" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<path d="M40,467 H18 V35 H38" class="dg-edge dg-loop" marker-end="url(#life-arrow)"></path>
+		<text x="12" y="276.0" class="dg-label" text-anchor="middle" transform="rotate(-90 12 276.0)">the cycle starts again</text>
+		<path d="M300,179 H364" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<text x="333.0" y="172" class="dg-label" text-anchor="middle">preserve</text>
+		<path d="M426,218 V387 H302" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<text x="434" y="302.0" class="dg-label" text-anchor="start">restore</text>
+		<path d="M486,452 V405 H302" class="dg-edge" marker-end="url(#life-arrow)"></path>
+		<text x="494" y="432" class="dg-label" text-anchor="start">verify</text>
+		<g>
+			<rect x="366" y="140" width="170" height="78" rx="18" class="dg-box dg-review"></rect>
+			<text x="451.0" y="162" class="dg-name" text-anchor="middle">Durable role state</text>
+			<text x="451.0" y="181" class="dg-sub" text-anchor="middle">Decisions, tasks,</text>
+			<text x="451.0" y="198" class="dg-sub" text-anchor="middle">messages, lessons</text>
+		</g>
+		<g>
+			<rect x="366" y="452" width="170" height="50" rx="10" class="dg-box dg-review"></rect>
+			<text x="451.0" y="473" class="dg-name" text-anchor="middle">Project reality</text>
+			<text x="451.0" y="491" class="dg-sub" text-anchor="middle">Git, PRs, CI, board</text>
+		</g>
+		<g>
+			<rect x="40" y="10" width="260" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="170.0" y="31" class="dg-name" text-anchor="middle">Role active</text>
+			<text x="170.0" y="49" class="dg-sub" text-anchor="middle">Context accumulates</text>
+		</g>
+		<g>
+			<rect x="40" y="82" width="260" height="50" rx="10" class="dg-box dg-warn"></rect>
+			<text x="170.0" y="103" class="dg-name" text-anchor="middle">55% context use</text>
+			<text x="170.0" y="121" class="dg-sub" text-anchor="middle">Avoid another long operation</text>
+		</g>
+		<g>
+			<rect x="40" y="154" width="260" height="50" rx="10" class="dg-box dg-warn"></rect>
+			<text x="170.0" y="175" class="dg-name" text-anchor="middle">60% context use</text>
+			<text x="170.0" y="193" class="dg-sub" text-anchor="middle">Prepare a controlled handover</text>
+		</g>
+		<g>
+			<rect x="40" y="226" width="260" height="50" rx="10" class="dg-box dg-compact"></rect>
+			<text x="170.0" y="247" class="dg-name" text-anchor="middle">About 65% context use</text>
+			<text x="170.0" y="265" class="dg-sub" text-anchor="middle">Automatic compaction</text>
+		</g>
+		<g>
+			<rect x="40" y="298" width="260" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="170.0" y="319" class="dg-name" text-anchor="middle">Reboot the same role</text>
+			<text x="170.0" y="337" class="dg-sub" text-anchor="middle">Within the existing session</text>
+		</g>
+		<g>
+			<rect x="40" y="370" width="260" height="50" rx="10" class="dg-box dg-review"></rect>
+			<text x="170.0" y="391" class="dg-name" text-anchor="middle">Reconcile state</text>
+			<text x="170.0" y="409" class="dg-sub" text-anchor="middle">With project reality</text>
+		</g>
+		<g>
+			<rect x="40" y="442" width="260" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="170.0" y="463" class="dg-name" text-anchor="middle">Check in</text>
+			<text x="170.0" y="481" class="dg-sub" text-anchor="middle">Resume responsibilities</text>
+		</g>
+	</svg>
+</figure>
+
+<style>
+	.dg { display: block; width: 100%; margin-inline: auto; }
+	.dg-box { stroke: rgba(255, 255, 255, 0.25); stroke-width: 1; }
+	.dg-human { fill: var(--atrio-human); }
+	.dg-leader { fill: var(--atrio-leader); }
+	.dg-agent { fill: var(--atrio-agent); }
+	.dg-review { fill: var(--atrio-review); }
+	.dg-warn { fill: #775a26; }
+	.dg-compact { fill: #713b42; }
+	.dg-name { font: 700 15px var(--sl-font, sans-serif); fill: #ffffff; }
+	.dg-sub { font: 400 12.5px var(--sl-font, sans-serif); fill: #e6eef4; }
+	.dg-edge { stroke: var(--sl-color-gray-3); stroke-width: 2; fill: none; }
+	.dg-loop { stroke-dasharray: 5 4; }
+	.dg-head { fill: var(--sl-color-gray-3); }
+	.dg-label { font: 500 12.5px var(--sl-font, sans-serif); fill: var(--sl-color-gray-2); }
+</style>

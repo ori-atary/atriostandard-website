@@ -1,0 +1,101 @@
+---
+// How work flows in ATRIO, drawn from the diagram in the ATRIO README. Hand-drawn SVG, so it needs no script.
+---
+
+<figure class="atrio-figure">
+	<svg class="dg" style="max-width: 32rem" viewBox="0 0 500 710" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+		<title id="flow-title">How work flows in ATRIO</title>
+		<desc id="flow-desc">You set the intent. The CTO turns it into an outcome and a brief. The Team Lead challenges and plans the work, consulting the Architect when needed. A worker implements and tests. The reviewer checks value and placement first; a failure goes back to the Team Lead. Then the reviewer checks engineering quality; corrections go back to the worker. Accepted work goes to the Team Lead for CI and integration, then to the CTO for product acceptance; if the outcome is not met, it goes back to the brief. Accepted work reaches you, with acceptance at milestones.</desc>
+		<defs>
+			<marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="dg-head"></path>
+			</marker>
+		</defs>
+		<path d="M270.0,60 V88" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,140 V168" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,220 V248" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,300 V328" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,380 V408" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,460 V488" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,540 V568" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<path d="M270.0,620 V648" class="dg-edge" marker-end="url(#flow-arrow)"></path>
+		<text x="280.0" y="400" class="dg-label" text-anchor="start">pass</text>
+		<text x="280.0" y="480" class="dg-label" text-anchor="start">accepted</text>
+		<text x="280.0" y="640" class="dg-label" text-anchor="start">accepted</text>
+		<path d="M122,195 H148" class="dg-edge" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"></path>
+		<g>
+			<rect x="10" y="170" width="110" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="65.0" y="191" class="dg-name" text-anchor="middle">Architect</text>
+			<text x="65.0" y="209" class="dg-sub" text-anchor="middle">Consultation</text>
+		</g>
+		<text x="65" y="238" class="dg-label" text-anchor="middle">when needed</text>
+		<path d="M390,355 H420 V195 H392" class="dg-edge dg-loop" marker-end="url(#flow-arrow)"></path>
+		<text x="434" y="300.0" class="dg-label" text-anchor="middle" transform="rotate(-90 434 300.0)">fail</text>
+		<path d="M150,435 H118 V275 H148" class="dg-edge dg-loop" marker-end="url(#flow-arrow)"></path>
+		<text x="108" y="380.0" class="dg-label" text-anchor="middle" transform="rotate(-90 108 380.0)">corrections</text>
+		<path d="M390,595 H470 V115 H392" class="dg-edge dg-loop" marker-end="url(#flow-arrow)"></path>
+		<text x="484" y="380.0" class="dg-label" text-anchor="middle" transform="rotate(-90 484 380.0)">outcome not met</text>
+		<g>
+			<rect x="150" y="10" width="240" height="50" rx="10" class="dg-box dg-human"></rect>
+			<text x="270.0" y="31" class="dg-name" text-anchor="middle">You (CEO)</text>
+			<text x="270.0" y="49" class="dg-sub" text-anchor="middle">Intent</text>
+		</g>
+		<g>
+			<rect x="150" y="90" width="240" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="270.0" y="111" class="dg-name" text-anchor="middle">CTO</text>
+			<text x="270.0" y="129" class="dg-sub" text-anchor="middle">Outcome and brief</text>
+		</g>
+		<g>
+			<rect x="150" y="170" width="240" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="270.0" y="191" class="dg-name" text-anchor="middle">Team Lead</text>
+			<text x="270.0" y="209" class="dg-sub" text-anchor="middle">Challenge and plan</text>
+		</g>
+		<g>
+			<rect x="150" y="250" width="240" height="50" rx="10" class="dg-box dg-agent"></rect>
+			<text x="270.0" y="271" class="dg-name" text-anchor="middle">Worker</text>
+			<text x="270.0" y="289" class="dg-sub" text-anchor="middle">Implementation and testing</text>
+		</g>
+		<g>
+			<rect x="150" y="330" width="240" height="50" rx="10" class="dg-box dg-review"></rect>
+			<text x="270.0" y="351" class="dg-name" text-anchor="middle">Reviewer, stage 1</text>
+			<text x="270.0" y="369" class="dg-sub" text-anchor="middle">Value and placement</text>
+		</g>
+		<g>
+			<rect x="150" y="410" width="240" height="50" rx="10" class="dg-box dg-review"></rect>
+			<text x="270.0" y="431" class="dg-name" text-anchor="middle">Reviewer, stage 2</text>
+			<text x="270.0" y="449" class="dg-sub" text-anchor="middle">Engineering quality</text>
+		</g>
+		<g>
+			<rect x="150" y="490" width="240" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="270.0" y="511" class="dg-name" text-anchor="middle">Team Lead</text>
+			<text x="270.0" y="529" class="dg-sub" text-anchor="middle">CI and integration</text>
+		</g>
+		<g>
+			<rect x="150" y="570" width="240" height="50" rx="10" class="dg-box dg-leader"></rect>
+			<text x="270.0" y="591" class="dg-name" text-anchor="middle">CTO</text>
+			<text x="270.0" y="609" class="dg-sub" text-anchor="middle">Product acceptance</text>
+		</g>
+		<g>
+			<rect x="150" y="650" width="240" height="50" rx="10" class="dg-box dg-human"></rect>
+			<text x="270.0" y="671" class="dg-name" text-anchor="middle">You (CEO)</text>
+			<text x="270.0" y="689" class="dg-sub" text-anchor="middle">Visibility, acceptance at milestones</text>
+		</g>
+	</svg>
+</figure>
+
+<style>
+	.dg { display: block; width: 100%; margin-inline: auto; }
+	.dg-box { stroke: rgba(255, 255, 255, 0.25); stroke-width: 1; }
+	.dg-human { fill: var(--atrio-human); }
+	.dg-leader { fill: var(--atrio-leader); }
+	.dg-agent { fill: var(--atrio-agent); }
+	.dg-review { fill: var(--atrio-review); }
+	.dg-warn { fill: #775a26; }
+	.dg-compact { fill: #713b42; }
+	.dg-name { font: 700 15px var(--sl-font, sans-serif); fill: #ffffff; }
+	.dg-sub { font: 400 12.5px var(--sl-font, sans-serif); fill: #e6eef4; }
+	.dg-edge { stroke: var(--sl-color-gray-3); stroke-width: 2; fill: none; }
+	.dg-loop { stroke-dasharray: 5 4; }
+	.dg-head { fill: var(--sl-color-gray-3); }
+	.dg-label { font: 500 12.5px var(--sl-font, sans-serif); fill: var(--sl-color-gray-2); }
+</style>
