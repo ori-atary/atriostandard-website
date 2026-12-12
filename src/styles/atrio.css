@@ -27,6 +27,17 @@
 	line-height: 1.1;
 	letter-spacing: -0.01em;
 }
+@media (max-width: 50rem) {
+	.atrio-strap {
+		font-size: var(--sl-text-xl);
+	}
+}
+/* The three tiles under that line sit in one row on wide screens. */
+@media (min-width: 72rem) {
+	.atrio-pillars .card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
 .hero .tagline {
 	font-size: clamp(1.1rem, 2.4vw, 1.35rem);
 	max-width: 42rem;
@@ -73,4 +84,25 @@
 	flex-wrap: wrap;
 	gap: 1rem;
 	margin-top: 1.5rem;
+}
+
+/* The line under the positioning statement on the home page. */
+.atrio-strap {
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	color: var(--sl-color-white);
+	text-align: center;
+	margin-block: 0 1.5rem;
+	letter-spacing: -0.01em;
+}
+@media (max-width: 50rem) {
+	.atrio-strap {
+		font-size: var(--sl-text-xl);
+	}
+}
+/* The three tiles under that line sit in one row on wide screens. */
+@media (min-width: 72rem) {
+	.atrio-pillars .card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
