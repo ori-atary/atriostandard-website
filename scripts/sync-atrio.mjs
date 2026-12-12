@@ -21,18 +21,24 @@ const PAGES = [
 		route: 'standard',
 		title: 'The ATRIO Standard',
 		description: 'The canonical ATRIO operating standard: the organisation, its authority, its process and its recovery mechanisms.',
+		// The site describes models by tier, never by name, because the names change between releases.
+		tierOnly: [
+			[' (Opus)', ''],
+			[' (Fable)', ''],
+			[' (Sonnet)', ''],
+			[' (Haiku)', ''],
+			['on Opus', 'on the strong tier'],
+			['(model: sonnet)', '(model: economical tier)'],
+			['(model: opus)', '(model: strong tier)'],
+		],
+		tierNote:
+			'On this site, the model names that the file gives beside each tier are left out, and models are described by tier only (strong, deepest, economical), because the names change between releases. The repository file names the current reference models.',
 	},
 	{
 		src: 'docs/adopting.md',
 		route: 'reference/adopting',
 		title: 'Adopting ATRIO',
 		description: 'Install ATRIO, see the status of every part, and find where things live in the repository.',
-	},
-	{
-		src: 'docs/harness-facts.md',
-		route: 'reference/harness-facts',
-		title: 'Harness facts',
-		description: 'The Claude Code behaviours the ATRIO standard rests on, each with its source and version.',
 	},
 	{
 		src: 'docs/migrating-to-atrio.md',
@@ -86,6 +92,14 @@ function readmeSection(readme, heading) {
 		})
 		.join('\n')
 		.trim();
+}
+
+/** The site names models by tier only, so a synced page that names a model stops the build. */
+function assertNoModelNames(text, where) {
+	const hit = text.match(/\b(Opus|Sonnet|Haiku|Fable)\b/i);
+	if (hit) {
+		throw new Error(`${where} names the model "${hit[0]}". The site describes models by tier only: add a replacement to that page's tierOnly list in scripts/sync-atrio.mjs.`);
+	}
 }
 
 function ensureCheckout() {
@@ -147,10 +161,12 @@ const commit = execFileSync('git', ['-C', atrioDir, 'rev-parse', 'HEAD']).toStri
 for (const page of PAGES) {
 	const source = fs.readFileSync(path.join(atrioDir, page.src), 'utf8').replace(/\r\n/g, '\n');
 	// The site shows the title from front matter, so the file's own first heading is dropped.
-	const body = source.replace(/^#\s+.*\n+/, '');
+	let body = source.replace(/^#\s+.*\n+/, '');
+	for (const [from, to] of page.tierOnly ?? []) body = body.split(from).join(to);
+	assertNoModelNames(body, page.src);
 	const notice = [
 		':::note[From the ATRIO repository]',
-		`This page is [\`${page.src}\`](${REPO}/blob/${commit}/${page.src}) at commit \`${commit.slice(0, 7)}\`, copied when the site was built. To change it, change that file.`,
+		`This page is [\`${page.src}\`](${REPO}/blob/${commit}/${page.src}) at commit \`${commit.slice(0, 7)}\`, copied when the site was built. To change it, change that file.${page.tierNote ? ' ' + page.tierNote : ''}`,
 		':::',
 		'',
 	].join('\n');
@@ -170,6 +186,7 @@ for (const section of README_SECTIONS) {
 		'',
 	].join('\n');
 	const body = readmeSection(readme, section.heading);
+	assertNoModelNames(body, `README.md "${section.heading}"`);
 	const out = frontMatter(page) + section.before + '\n' + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.writeFileSync(outPath, out);

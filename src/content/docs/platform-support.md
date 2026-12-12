@@ -55,7 +55,7 @@ The reference implementation relies on particular Claude Code behaviours.
 
 These behaviours can change between versions. Compatibility assumptions must be revalidated after relevant upgrades.
 
-Verified observations and unresolved questions are maintained in [Harness facts](../reference/harness-facts/).
+Verified observations and unresolved questions are maintained in [Harness facts](https://github.com/ori-atary/atrio/blob/main/docs/harness-facts.md) in the ATRIO repository.
 
 ### Installation and platform support
 
@@ -105,10 +105,24 @@ The presence of an implementation or test suite does not mean every relevant cap
 
 ## Roadmap: planned, not built
 
-None of these exists yet. They are listed so you know where ATRIO is heading.
+None of these exists yet. They are listed so you know where ATRIO is heading, not as promises with dates.
 
-- Linux and macOS support, verified.
+**Being worked on now**
+
+- A fix that keeps each role's guard on after a session is resumed.
+- Research into running on Linux and macOS, and into packaging ATRIO as a plugin.
+
+**Planned**
+
+- ATRIO working end to end on Linux and macOS, with a public support matrix. macOS will be shown through CI runners.
 - ATRIO as a Claude Code plugin. There is no plugin today; install from the repository as in [Getting started](../getting-started/).
+- Tagged releases with readable release notes.
+- A public facts page in the repository: install commands, prerequisites, platforms and limitations in one place.
+- A benchmark. None has been run yet.
+- Several team leads in one organisation.
+- A canon of principles for each role.
+- A knowledge home for the Architect.
+- A "Lead trio" for companies.
 - Support for Codex, OpenCode and other harnesses.
 
 ---

@@ -55,7 +55,6 @@ export default defineConfig({
 					label: 'Reference',
 					items: [
 						{ label: 'Adopting ATRIO', link: '/reference/adopting/' },
-						{ label: 'Harness facts', link: '/reference/harness-facts/' },
 						{ label: 'Migrating from CEO Trio', link: '/reference/migrating-from-ceo-trio/' },
 					],
 				},

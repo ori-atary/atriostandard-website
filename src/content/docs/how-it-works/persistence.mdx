@@ -52,9 +52,13 @@ Runtime session ownership is maintained separately from institutional knowledge.
 
 This distinction allows a role's accumulated knowledge to survive even when its underlying session needs to be replaced.
 
+:::note[Where this stands today]
+In the tested cases, the roles keep their knowledge across compaction. There is a known gap after a session is resumed, and a fix is being worked on. See [Platform support and limitations](../../platform-support/).
+:::
+
 The surrounding harness is responsible for supporting the actual persistence behaviour. ATRIO does not assume that every agent environment provides the same guarantees.
 
-See [Harness facts](../../reference/harness-facts/) and [Seat files](https://github.com/ori-atary/atrio/blob/main/docs/seat-files.md) for the technical details.
+See [Harness facts](https://github.com/ori-atary/atrio/blob/main/docs/harness-facts.md) and [Seat files](https://github.com/ori-atary/atrio/blob/main/docs/seat-files.md) for the technical details.
 
 ## Coordination and recovery
 

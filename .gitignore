@@ -6,6 +6,5 @@ dist/
 # Pages generated from the ATRIO repository at build time (see scripts/sync-atrio.mjs)
 src/content/docs/standard.md
 src/content/docs/reference/adopting.md
-src/content/docs/reference/harness-facts.md
 src/content/docs/reference/migrating-from-ceo-trio.md
 src/content/docs/getting-started.md
