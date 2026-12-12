@@ -1,0 +1,107 @@
+---
+title: ATRIO, the Agentic Trio
+description: Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.
+template: splash
+hero:
+  title: Agents write the code. You keep the decisions.
+  tagline: ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.
+  actions:
+    - text: Get started
+      link: getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Star on GitHub
+      link: https://github.com/ori-atary/atrio
+      icon: github
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkButton, LinkCard, Steps, Aside } from '@astrojs/starlight/components';
+import TrioDiagram from '../../components/TrioDiagram.astro';
+
+{/*
+  Demo video slot: the launch plan puts a 30-second demo here. It is left out
+  until the video exists, so visitors never see an empty placeholder.
+*/}
+
+## An engineering organisation you lead
+
+<div class="atrio-lead">
+	Rather than coordinating individual coding agents by hand, you work with three persistent leadership roles. They are
+	built to keep their responsibilities and their knowledge of your project across tasks and context compactions.
+	Workers and reviewers are created as the work needs them.
+</div>
+
+<TrioDiagram />
+
+<CardGrid>
+	<Card title="CTO" icon="rocket">
+		Roadmap, priorities and delegation. Your main point of contact with the organisation.
+	</Card>
+	<Card title="Architect" icon="puzzle">
+		Technical integrity and architectural judgment. Advises rather than manages.
+	</Card>
+	<Card title="Team Lead" icon="setting">
+		Engineering execution, independent review and integration. Plans and delegates, but does not write the code.
+	</Card>
+	<Card title="You, the CEO" icon="star">
+		Vision, direction and the consequential decisions. The organisation handles the execution.
+	</Card>
+</CardGrid>
+
+## Why it exists
+
+<blockquote class="atrio-pullquote">
+	"I feel that, in many cases, we as humans are gradually losing our grip on the steering wheel of our own software
+	projects."
+</blockquote>
+
+ATRIO's creator, Ori Atary, built it to keep using the full power of AI while staying connected to what he creates:
+understanding the important decisions behind it, and being able to challenge them.
+
+<LinkCard title="Read the full essay" description="Why ATRIO exists, and the idea behind a persistent organisation." href="why/" />
+
+## The five principles
+
+<CardGrid>
+	<LinkCard title="1. Autonomous in execution, never in intent" description="Delegating implementation does not mean delegating ownership." href="principles/autonomous-in-execution/" />
+	<LinkCard title="2. The organisation is persistent; the process is proportional" description="The organisation stays the same. The amount of process changes with the work." href="principles/persistent-organisation/" />
+	<LinkCard title="3. A rule in a skill is a policy; only a mechanism is a guarantee" description="Telling an agent not to do something is different from preventing it." href="principles/policy-and-mechanism/" />
+	<LinkCard title="4. Reality wins" description="When memory contradicts the code, the history or CI, reality wins." href="principles/reality-wins/" />
+	<LinkCard title="5. Human involvement should become more meaningful, not merely smaller" description="Approving a decision is not enough if we no longer understand it." href="principles/meaningful-involvement/" />
+</CardGrid>
+
+## Get started
+
+ATRIO's reference implementation is two Claude Code skills, `/atrio` and `/compaction-roleopt`.
+
+<Steps>
+
+1. **Clone ATRIO and run its installer.** It checks your environment, prints its plan and only then links the two
+   skills into Claude Code.
+
+2. **Complete your installation profile.** The installer creates it from an example. You fill in your models, your
+   Python interpreter and your context settings.
+
+3. **Run `/atrio` in your project.** It studies the project, sets up the organisation and gives you the commands that
+   launch your CTO, Architect and Team Lead.
+
+</Steps>
+
+<Aside type="caution" title="Platform support today">
+	Windows 11 is the only platform with full tests and real use. On Linux in WSL the installer and its tests pass,
+	but no role has been run there yet. macOS is untested. Linux and macOS support is the next milestone.
+	[See platform support and limitations](platform-support/).
+</Aside>
+
+<LinkCard title="The full getting started guide" description="Prerequisites, the exact install commands, your first Trio and your first request to the CTO." href="getting-started/" />
+
+## Built with ATRIO
+
+The ATRIO repository is itself developed by an ATRIO organisation: its own CTO, Architect, Team Lead, workers and
+reviewers work to the same standard it offers to others. ATRIO is experimental, and criticism is welcome.
+
+<div class="atrio-cta not-content">
+	<LinkButton href="https://github.com/ori-atary/atrio" icon="github">Star ATRIO on GitHub</LinkButton>
+	<LinkButton href="https://github.com/ori-atary/atrio/issues" variant="secondary">Tell us what worked and what failed</LinkButton>
+</div>

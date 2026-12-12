@@ -1,0 +1,18 @@
+{
+  "name": "atriostandard-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source of atriostandard.com, the home of the ATRIO standard.",
+  "scripts": {
+    "sync": "node scripts/sync-atrio.mjs",
+    "dev": "node scripts/sync-atrio.mjs && astro dev",
+    "build": "node scripts/sync-atrio.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,101 @@
+---
+title: "How work flows"
+description: "From your intent to accepted work: the brief, the challenge, the implementation, the two-stage independent review and integration."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. **You (CEO):** set the intent.
+2. **CTO:** turns it into an outcome and a brief.
+3. **Team Lead:** challenges the work and plans it, consulting the **Architect** when needed.
+4. **Worker:** implements and tests.
+5. **Reviewer, stage 1:** value and placement. A failure goes back to the Team Lead.
+6. **Reviewer, stage 2:** engineering quality. Corrections go back to the worker.
+7. **Team Lead:** CI and integration.
+8. **CTO:** product acceptance. If the outcome is not met, the work goes back to the brief.
+9. **You (CEO):** strategic visibility, and acceptance at milestones.
+
+</Steps>
+
+The CTO translates the requested outcome into a brief, defining what needs to be achieved, the scope, the budget and the Definition of Done.
+
+Before assigning the implementation, the Team Lead challenges the proposed work:
+
+- Does it actually need to exist?
+- Does it need to exist now?
+- Are we solving the root problem?
+- Is this the right place in the architecture?
+- Can we extend something that already exists?
+- Is there a simpler way to achieve the same outcome?
+- What would choosing the wrong approach cost us?
+
+The Architect is consulted when deeper technical judgment is needed.
+
+Workers implement the work in isolated Git worktrees, test their changes and submit pull requests. A fresh reviewer independently evaluates each implementation.
+
+The Team Lead owns engineering acceptance and integration. The CTO owns product acceptance. Production releases are subject to separately defined authority and requirements.
+
+A successfully merged pull request does not necessarily mean that we have delivered something valuable.
+
+## Independent review
+
+One of the things I find particularly important is that a review should not begin by examining the implementation line by line.
+
+A reviewer can spend a significant amount of time improving an implementation that should never have existed in the first place.
+
+For that reason, ATRIO divides the review into two stages.
+
+### Stage 1: Value and placement
+
+Does the implementation serve the intended outcome? Is it necessary? Does it belong in this module? Was there a better approach?
+
+If the implementation fails this stage, the review stops.
+
+This is also why the Team Lead is expected to apply the same reasoning before implementation begins. Discovering that we are building the wrong thing is considerably cheaper before we build it.
+
+### Stage 2: Engineering quality
+
+The implementation is evaluated in the following order:
+
+| Priority | Quality          | Question                                                     |
+| -------- | ---------------- | ------------------------------------------------------------ |
+| 1        | Correct          | Does it behave correctly, including edge cases?              |
+| 2        | Safe             | Does it protect users, data and the system?                  |
+| 3        | Holds under load | Does it remain reliable under expected operating conditions? |
+| 4        | Tested           | Is there meaningful evidence that it works?                  |
+| 5        | Fast             | Does it meet the actual performance requirements?            |
+| 6        | Lean             | Is there unnecessary code, duplication or complexity?        |
+
+For high-assurance work, the reviewer must also produce evidence independent of the implementation itself, such as tests derived directly from requirements, negative tests or independently reproduced results.
+
+Using different models can provide useful diversity in reasoning, but two models agreeing with each other does not establish that either is correct.
+
+Review results are tied to the commits they examined. Blocking findings must be resolved or individually waived by the appropriate authority before integration, where the standard permits such waivers.
+
+## Engineering philosophy
+
+AI makes generating code incredibly easy. Unfortunately, this also makes generating unnecessary code incredibly easy.
+
+I want the organisation to favour existing functionality, simple solutions, root-cause fixes and clear architectural boundaries.
+
+When implementing a change, the worker follows a simple order of preference:
+
+1. Determine whether the functionality actually needs to exist.
+2. Reuse what is already in the codebase.
+3. Use the standard library or the underlying platform.
+4. Use an existing dependency where appropriate.
+5. Otherwise, write the least amount of new code that fully solves the problem.
+
+I want agents to question requirements when they do not understand the value behind them, rather than introducing abstractions, dependencies and additional capabilities just because they can.
+
+At the same time, simplicity must never come at the expense of correctness, security, data integrity, accessibility or actual product requirements.
+
+Sometimes the right engineering decision is to write more code. Sometimes it is to delete code. Sometimes it is to build nothing at all.
+
+The worker and reviewer rules adapt ideas from the [Ponytail](https://github.com/DietrichGebert/ponytail) plugin (MIT License; see [NOTICE](https://github.com/ori-atary/atrio/blob/main/NOTICE)).
+
+---
+
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>
