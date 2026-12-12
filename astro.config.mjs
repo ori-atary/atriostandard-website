@@ -10,6 +10,9 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'ATRIO',
+			// The brand mark. The title text stays beside it, so the image itself is decorative.
+			logo: { src: './src/assets/atrio-mark.png', alt: '' },
+			favicon: '/favicon.png',
 			description:
 				'Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.',
 			social: [{ icon: 'github', label: 'ATRIO on GitHub', href: 'https://github.com/ori-atary/atrio' }],
@@ -19,7 +22,20 @@ export default defineConfig({
 			},
 			head: [
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#173c59' } },
-				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
+				// public/apple-touch-icon.png needs no link tag: phones look for it at the site root.
+				// The link preview uses the story illustration (public/og-image.png). Swap that file to change it.
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://atriostandard.com/og-image.png' } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image:alt',
+						content: 'ATRIO: a person in gold above three agent roles at a table, with code in front of them.',
+					},
+				},
+				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://atriostandard.com/og-image.png' } },
 			],
 			sidebar: [
 				{

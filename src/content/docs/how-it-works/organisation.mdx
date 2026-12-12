@@ -3,9 +3,20 @@ title: "The organisation"
 description: "One human CEO, three persistent leadership roles, and workers and reviewers created as the work needs them."
 ---
 
+import { Image } from 'astro:assets';
 import TrioDiagram from '../../../components/TrioDiagram.astro';
+import story from '../../../assets/atrio-story.png';
 
 ATRIO consists of one human CEO, three persistent leadership agents, and workers and reviewers instantiated as needed.
+
+<figure class="atrio-story">
+	<Image
+		src={story}
+		width={280}
+		alt="You in gold at the top, and below you the CTO, Architect and Team Lead at one table, each with a role icon, with code in front of them."
+	/>
+	<figcaption>You stay at the top. The trio sits at the table, with the code in front of them.</figcaption>
+</figure>
 
 <TrioDiagram />
 
