@@ -25,6 +25,7 @@ export default defineConfig({
 			customCss: ['./src/styles/atrio.css'],
 			components: {
 				Footer: './src/components/Footer.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 			},
 			head: [
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#173c59' } },
