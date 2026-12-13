@@ -1,0 +1,45 @@
+---
+// Starlight's own site title, followed by the site's top links, so they show on every page and
+// every screen size, the home page included (which has no sidebar).
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '');
+const links = [
+	{ label: 'Docs', href: `${base}/docs/`, current: path.startsWith('/docs/') },
+	{ label: 'Standard', href: `${base}/standard/`, current: path.startsWith('/standard/') },
+];
+---
+
+<Default />
+<nav class="atrio-top-links" aria-label="Main sections">
+	{links.map((link) => (
+		<a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+	))}
+</nav>
+
+<style>
+	.atrio-top-links {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-inline-start: 1.25rem;
+		font-size: var(--sl-text-sm);
+		white-space: nowrap;
+	}
+	.atrio-top-links a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.atrio-top-links a:hover,
+	.atrio-top-links a[aria-current='page'] {
+		color: var(--sl-color-text-accent);
+	}
+	@media (max-width: 30rem) {
+		.atrio-top-links {
+			margin-inline-start: 0.75rem;
+			gap: 0.75rem;
+		}
+	}
+</style>
