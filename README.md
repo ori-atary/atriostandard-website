@@ -33,6 +33,14 @@ like). A page that fails stops the build with a message naming the file, the wor
 stays as it was. When a hit is fine on review, such as a sentence saying the guards are not sandboxed, add that exact
 phrase to the page's `allow` list.
 
+## For search engines and language models
+
+- `public/robots.txt` lets every page be crawled and points to the sitemap, which the build writes as
+  `sitemap-index.xml` with every page.
+- `/llms.txt` lists every page with its summary, after a short intro to ATRIO; `/llms-full.txt` holds every page as
+  plain text. Both are built from the pages themselves (`src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`), so
+  they follow the site. The intro is in `src/llms.ts`; keep it to ATRIO's public facts.
+
 ## Content rules
 
 - Platform status is stated exactly: Windows 11 is the only proven platform; Linux (WSL) has passing installer tests

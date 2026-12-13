@@ -13,6 +13,7 @@
 // Each line can also set:
 //   slug     the page's address under /docs/ (default: the file name, without .md)
 //   title    the page title (default: the file's first "# " heading)
+//   description  the summary search engines and the docs overview show (default: the file's first paragraph)
 //   allow    phrases the public-claims check should let through on this page, each one reviewed
 //            (for example a sentence that says the guards are not "sandboxed")
 //   tierOnly [from, to] text replacements made before the checks (for model names, see STANDARD below)
@@ -49,17 +50,37 @@ export const DOC_GROUPS = [
 	{
 		label: 'Facts and status',
 		items: [
-			{ src: 'docs/facts.md', title: 'ATRIO: the facts' },
-			{ src: 'docs/adopting.md', title: 'Adopting ATRIO' },
+			{
+				src: 'docs/facts.md',
+				title: 'ATRIO: the facts',
+				description: 'The short, exact facts about ATRIO: what it is, its version, prerequisites, install, platform status and limitations.',
+			},
+			{
+				src: 'docs/adopting.md',
+				title: 'Adopting ATRIO',
+				description: 'How to install ATRIO, the status of each part, and where things live in the repository.',
+			},
 		],
 	},
 	{
 		label: 'How the tools work',
 		items: [
-			{ src: 'docs/merge-tool.md' },
-			{ src: 'docs/seat-files.md' },
-			{ src: 'docs/path-classes.md' },
-			{ src: 'docs/gauge-failures.md' },
+			{
+				src: 'docs/merge-tool.md',
+				description: "ATRIO's merge tool: when it accepts a branch into main, every way it refuses, and the formats of its records.",
+			},
+			{
+				src: 'docs/seat-files.md',
+				description: 'The seat file that names the session holding each role seat: its format, how a seat is claimed and locked, and its limits.',
+			},
+			{
+				src: 'docs/path-classes.md',
+				description: 'How ATRIO decides whether a repository path is governing, CEO-gated, code or docs, and the limits of that rule.',
+			},
+			{
+				src: 'docs/gauge-failures.md',
+				description: "ATRIO's context gauge: where its capacity figure comes from, and how a failure shows.",
+			},
 		],
 	},
 	{
