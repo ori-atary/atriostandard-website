@@ -1,5 +1,6 @@
-// Copies the reference pages from the ATRIO repository into the site at build time,
-// so the Standard and the reference docs never drift from the repository.
+// Copies the Standard and the documentation pages (listed in atrio-docs.mjs) from the ATRIO
+// repository into the site at build time,
+// so they never drift from the repository.
 // It only reads the ATRIO repository; it never writes to it.
 //
 // Where the ATRIO checkout comes from:
@@ -9,43 +10,19 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ATRIO_REPO as REPO, STANDARD, DOC_GROUPS, docSlug } from '../atrio-docs.mjs';
 
-const REPO = 'https://github.com/ori-atary/atrio';
 const DOCS = path.resolve('src/content/docs');
 const atrioDir = path.resolve(process.env.ATRIO_DIR ?? '.atrio');
+/** The generated documentation section. It is emptied and rebuilt on every sync. */
+const DOCS_SECTION = path.join(DOCS, 'docs');
 
-/** Each synced page: its file in ATRIO, its route on the site, and its front matter. */
+/** Each synced page: its file in ATRIO, its route on the site, and its settings (see atrio-docs.mjs). */
 const PAGES = [
-	{
-		src: 'skills/atrio/STANDARD.md',
-		route: 'standard',
-		title: 'The ATRIO Standard',
-		description: 'The canonical ATRIO operating standard: the organisation, its authority, its process and its recovery mechanisms.',
-		// The site describes models by tier, never by name, because the names change between releases.
-		tierOnly: [
-			[' (Opus)', ''],
-			[' (Fable)', ''],
-			[' (Sonnet)', ''],
-			[' (Haiku)', ''],
-			['on Opus', 'on the strong tier'],
-			['(model: sonnet)', '(model: economical tier)'],
-			['(model: opus)', '(model: strong tier)'],
-		],
-		tierNote:
-			'On this site, the model names that the file gives beside each tier are left out, and models are described by tier only (strong, deepest, economical), because the names change between releases. The repository file names the current reference models.',
-	},
-	{
-		src: 'docs/adopting.md',
-		route: 'reference/adopting',
-		title: 'Adopting ATRIO',
-		description: 'Install ATRIO, see the status of every part, and find where things live in the repository.',
-	},
-	{
-		src: 'docs/migrating-to-atrio.md',
-		route: 'reference/migrating-from-ceo-trio',
-		title: 'Migrating from CEO Trio',
-		description: 'ATRIO was formerly named CEO-Trio. How to move an installation and a project to the new names.',
-	},
+	STANDARD,
+	...DOC_GROUPS.flatMap((group, g) =>
+		group.items.map((item, i) => ({ ...item, route: docSlug(item), group: group.label, order: g * 100 + i + 1 })),
+	),
 ];
 
 /**
@@ -94,11 +71,38 @@ function readmeSection(readme, heading) {
 		.trim();
 }
 
-/** The site names models by tier only, so a synced page that names a model stops the build. */
-function assertNoModelNames(text, where) {
-	const hit = text.match(/\b(Opus|Sonnet|Haiku|Fable)\b/i);
-	if (hit) {
-		throw new Error(`${where} names the model "${hit[0]}". The site describes models by tier only: add a replacement to that page's tierOnly list in scripts/sync-atrio.mjs.`);
+/**
+ * The public-claims rules from ATRIO's CTO, checked on every page the site takes from ATRIO.
+ * Each rule: what it catches, and what to do about a hit.
+ */
+const RULES = [
+	{
+		re: /\b(Opus|Sonnet|Haiku|Fable)\b/i,
+		why: 'The site describes models by tier only (strong, deepest, economical). Add a tierOnly replacement for this page in atrio-docs.mjs',
+	},
+	{
+		re: /\b(Taffine|Mayassist)\b/i,
+		why: 'The site names no other private project. Take the page off the site in atrio-docs.mjs, or change the file in ATRIO',
+	},
+	{
+		re: /[A-Za-z]:\\(Users|Documents and Settings)\\|\/Users\/[A-Za-z]|\/home\/(?!user\/)[A-Za-z]/,
+		why: 'The site shows no real machine paths. Change the file in ATRIO, or, if this is a made-up example path, add it to this page\'s allow list in atrio-docs.mjs',
+	},
+	{
+		re: /cross[- ]platform|works everywhere|macOS(?: is)? supported|\bsecure\b|\bsandboxed\b|enforced isolation|\bguaranteed\b|never loses context/i,
+		why: 'ATRIO does not make this claim in public. If the page says the opposite (for example "not sandboxed"), add the exact phrase to this page\'s allow list in atrio-docs.mjs; otherwise change the file in ATRIO',
+	},
+];
+
+/** Stop the build when a page breaks a public-claims rule, unless the exact phrase was reviewed and allowed. */
+function checkPublicRules(text, where, allow = []) {
+	let rest = text;
+	for (const phrase of allow) rest = rest.split(phrase).join('');
+	for (const rule of RULES) {
+		const hit = rest.match(rule.re);
+		if (!hit) continue;
+		const line = rest.slice(0, hit.index).split('\n').length;
+		throw new Error(`${where}, near line ${line}, has "${hit[0]}". ${rule.why}.`);
 	}
 }
 
@@ -152,30 +156,83 @@ function rewriteLinks(markdown, page) {
 
 function frontMatter(page) {
 	const q = (s) => JSON.stringify(s);
-	return ['---', `title: ${q(page.title)}`, `description: ${q(page.description)}`, '---', ''].join('\n');
+	const lines = ['---', `title: ${q(page.title)}`];
+	if (page.description) lines.push(`description: ${q(page.description.replace(/`/g, ''))}`);
+	lines.push('---', '');
+	return lines.join('\n');
+}
+
+/** The first paragraph of a page as plain text, for its description and the docs overview. */
+function firstSentences(markdown) {
+	const para = markdown
+		.split(/\n\s*\n/)
+		.map((p) => p.trim())
+		.find((p) => p && !/^(#|```|~~~|\||>|-|\*|\d+\.|:::)/.test(p));
+	if (!para) return '';
+	// Links become their text and bold or italic stars go; inline code keeps its backticks.
+	const plain = para
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/\*+/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+	if (plain.length <= 200) return plain;
+	const cut = plain.slice(0, 200);
+	const stop = cut.lastIndexOf('. ');
+	return stop > 80 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, '') + '…';
 }
 
 ensureCheckout();
 const commit = execFileSync('git', ['-C', atrioDir, 'rev-parse', 'HEAD']).toString().trim();
 
+// The docs section is rebuilt from scratch, so a line taken out of atrio-docs.mjs takes its page off the site.
+fs.rmSync(DOCS_SECTION, { recursive: true, force: true });
+
+const written = [];
 for (const page of PAGES) {
 	const source = fs.readFileSync(path.join(atrioDir, page.src), 'utf8').replace(/\r\n/g, '\n');
+	const heading = source.match(/^#\s+(.*)$/m)?.[1]?.trim();
 	// The site shows the title from front matter, so the file's own first heading is dropped.
 	let body = source.replace(/^#\s+.*\n+/, '');
 	for (const [from, to] of page.tierOnly ?? []) body = body.split(from).join(to);
-	assertNoModelNames(body, page.src);
+	const title = page.title ?? heading ?? page.src;
+	checkPublicRules(`${title}\n${body}`, page.src, page.allow);
+	const description = page.description ?? firstSentences(body);
 	const notice = [
 		':::note[From the ATRIO repository]',
 		`This page is [\`${page.src}\`](${REPO}/blob/${commit}/${page.src}) at commit \`${commit.slice(0, 7)}\`, copied when the site was built. To change it, change that file.${page.tierNote ? ' ' + page.tierNote : ''}`,
 		':::',
 		'',
 	].join('\n');
-	const out = frontMatter(page) + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
+	const out = frontMatter({ ...page, title, description }) + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.mkdirSync(path.dirname(outPath), { recursive: true });
 	fs.writeFileSync(outPath, out);
+	written.push({ ...page, title, description });
 	console.log(`[sync-atrio] ${page.src} -> src/content/docs/${page.route}.md`);
 }
+
+// The overview page of the docs section, one entry per doc, in the sidebar's groups and order.
+const overview = [
+	frontMatter({
+		title: 'Documentation',
+		description: 'The reference documentation of ATRIO, taken from the ATRIO repository each time the site is built.',
+	}),
+	`These pages come straight from the [ATRIO repository](${REPO}) at commit \`${commit.slice(0, 7)}\`. The site is rebuilt every day, so they follow the repository. For the operating standard itself, read [the Standard](../standard/).`,
+	'',
+	...DOC_GROUPS.flatMap((group) => [
+		`## ${group.label}`,
+		'',
+		...group.items.map((item) => {
+			const page = written.find((w) => w.src === item.src);
+			const link = `[${page.title}](${relativeRoute('docs', page.route)})`;
+			return page.description ? `- **${link}:** ${escapeOutsideCode(page.description)}` : `- **${link}**`;
+		}),
+		'',
+	]),
+].join('\n');
+fs.writeFileSync(path.join(DOCS_SECTION, 'index.md'), overview);
+console.log('[sync-atrio] docs overview -> src/content/docs/docs/index.md');
+
 const readme = fs.readFileSync(path.join(atrioDir, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
 for (const section of README_SECTIONS) {
 	const page = { ...section, src: 'README.md' };
@@ -186,10 +243,21 @@ for (const section of README_SECTIONS) {
 		'',
 	].join('\n');
 	const body = readmeSection(readme, section.heading);
-	assertNoModelNames(body, `README.md "${section.heading}"`);
+	checkPublicRules(body, `README.md "${section.heading}"`, section.allow);
 	const out = frontMatter(page) + section.before + '\n' + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.writeFileSync(outPath, out);
 	console.log(`[sync-atrio] README.md "${section.heading}" -> src/content/docs/${page.route}.md`);
+}
+
+// Say which of ATRIO's docs are not on the site, so publishing another one is a one-line decision.
+const listed = new Set(PAGES.map((p) => p.src));
+const notOnSite = fs
+	.readdirSync(path.join(atrioDir, 'docs'))
+	.filter((f) => f.endsWith('.md'))
+	.map((f) => `docs/${f}`)
+	.filter((f) => !listed.has(f));
+if (notOnSite.length) {
+	console.log(`[sync-atrio] ATRIO docs not on the site (add a line to atrio-docs.mjs to publish one): ${notOnSite.join(', ')}`);
 }
 console.log(`[sync-atrio] ATRIO at ${commit.slice(0, 7)}`);

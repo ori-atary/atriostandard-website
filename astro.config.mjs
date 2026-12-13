@@ -1,12 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { DOC_GROUPS, docSlug } from './atrio-docs.mjs';
 
 // The GitHub Pages workflow passes --site and --base at build time, so the same
 // build works on atriostandard.com and on the github.io address before the
 // custom domain is set. Internal links in the content are relative for the same reason.
 export default defineConfig({
 	site: 'https://atriostandard.com',
+	// The two reference pages moved into the documentation section; old links still arrive.
+	redirects: {
+		'/reference/adopting/': '/docs/adopting/',
+		'/reference/migrating-from-ceo-trio/': '/docs/migrating-to-atrio/',
+	},
 	integrations: [
 		starlight({
 			title: 'ATRIO',
@@ -67,11 +73,15 @@ export default defineConfig({
 					],
 				},
 				{ label: 'The Standard (v2.3)', link: '/standard/' },
+				// The documentation section is listed in atrio-docs.mjs, and its pages come from the ATRIO repository.
 				{
-					label: 'Reference',
+					label: 'Documentation',
 					items: [
-						{ label: 'Adopting ATRIO', link: '/reference/adopting/' },
-						{ label: 'Migrating from CEO Trio', link: '/reference/migrating-from-ceo-trio/' },
+						{ label: 'Overview', slug: 'docs' },
+						...DOC_GROUPS.map((group) => ({
+							label: group.label,
+							items: group.items.map((item) => ({ slug: docSlug(item) })),
+						})),
 					],
 				},
 				{ label: 'Build log', link: '/build-log/' },
