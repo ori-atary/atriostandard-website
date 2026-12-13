@@ -10,10 +10,28 @@ Built with [Astro Starlight](https://starlight.astro.build) and deployed to GitH
 - **Written here:** the home page, Why ATRIO, How it works, the five principles, Platform support and
   limitations, and the Build log. Their text is taken from ATRIO's README of December 12, 2026, and each page says so.
 - **Synced from ATRIO at build time:** the Standard (`skills/atrio/STANDARD.md`), Getting started (the README's
-  "Getting started" section) and the reference pages under `docs/`. `scripts/sync-atrio.mjs` copies them on every
-  build, so they never drift from the repository. These files are not committed here; change them in ATRIO.
+  "Getting started" section) and the Documentation section (`/docs/`), which holds the ATRIO docs listed in
+  `atrio-docs.mjs`. `scripts/sync-atrio.mjs` copies them on every build, and the site is rebuilt every day, so they
+  follow the repository. These files are not committed here; change them in ATRIO.
 
 The site only reads the ATRIO repository. It never writes to it.
+
+## Adding a doc
+
+1. Write the page in ATRIO's `docs/` folder, as usual.
+2. Add one line for it to a group in `atrio-docs.mjs`, for example `{ src: 'docs/atrio-guard.md' },`. A new group
+   is a new `{ label, items }` entry. The sidebar, the Documentation overview and search pick it up from there.
+3. Open a pull request. Its build runs the public-claims check on the page.
+
+From then on, edits to that file in ATRIO reach the site at the next daily build, or straight away with
+**Actions > Build and deploy the site > Run workflow**. Every build's log ends with the ATRIO docs that are not on
+the site yet. A page leaves the site when its line is taken out.
+
+**The public-claims check.** Each synced page is checked for model names, real machine paths, other private
+projects' names, and the claims ATRIO does not make ("cross-platform", "secure", "sandboxed", "guaranteed" and the
+like). A page that fails stops the build with a message naming the file, the word and the fix, so the live site
+stays as it was. When a hit is fine on review, such as a sentence saying the guards are not sandboxed, add that exact
+phrase to the page's `allow` list.
 
 ## Content rules
 
@@ -37,5 +55,5 @@ Set `ATRIO_DIR` to use an ATRIO checkout you already have.
 
 ## Deploying
 
-`.github/workflows/deploy.yml` builds every pull request, and builds and deploys every push to `main` once GitHub
-Pages is set to deploy from GitHub Actions.
+`.github/workflows/deploy.yml` builds every pull request, and builds and deploys every push to `main`, every day at
+03:17 UTC (to pick up changes in ATRIO), and on demand from the Actions tab.

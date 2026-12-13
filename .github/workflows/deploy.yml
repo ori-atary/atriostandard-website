@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Rebuild every day, so the pages taken from the ATRIO repository follow it.
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
