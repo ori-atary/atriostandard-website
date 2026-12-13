@@ -1,0 +1,24 @@
+// /llms-full.txt: every page of the site as one plain-text file, for language models.
+import type { APIRoute } from 'astro';
+import { INTRO, sitePages } from '../llms';
+
+/** The page source as plain text: MDX imports, comments and tags go; a card or link card keeps its title. */
+function plainBody(body = '') {
+	return body
+		.replace(/^import .*$/gm, '')
+		.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+		.replace(/<(?:Card|LinkCard|Aside)\b[^>]*\btitle="([^"]*)"[^>]*?\/?>/g, '\n**$1**\n')
+		.replace(/<\/?(?:[A-Z][A-Za-z0-9]*|p|div|span|blockquote|figure|figcaption|br)(\s[^>]*)?\/?>/g, '')
+		.replace(/^\t+/gm, '')
+		.replace(/\n{3,}/g, '\n\n')
+		.trim();
+}
+
+export const GET: APIRoute = async ({ site }) => {
+	const pages = await sitePages(site!);
+	const parts = [INTRO];
+	for (const { entry, url } of pages) {
+		parts.push(`---\n\n# ${entry.data.title}\n\nURL: ${url}\n\n${plainBody(entry.body)}`);
+	}
+	return new Response(parts.join('\n\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

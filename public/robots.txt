@@ -1,0 +1,5 @@
+# atriostandard.com: every page may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://atriostandard.com/sitemap-index.xml
