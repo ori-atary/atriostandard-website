@@ -73,7 +73,7 @@ I do not currently claim that it is universally faster, cheaper or more reliable
 
 ## Project status and roadmap
 
-Version 2.3 of the operating standard is the current baseline.
+Version 2.4 of the operating standard is the current baseline.
 
 The organisational philosophy is established. My intention is to evolve it based on practical experience and observed failures rather than continuously adding rules for hypothetical problems.
 
@@ -127,4 +127,4 @@ None of these exists yet. They are listed so you know where ATRIO is heading, no
 
 ---
 
-<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>
+<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026.</small>
