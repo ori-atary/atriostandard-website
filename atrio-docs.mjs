@@ -17,6 +17,14 @@
 //   allow    phrases the public-claims check should let through on this page, each one reviewed
 //            (for example a sentence that says the guards are not "sandboxed")
 //   tierOnly [from, to] text replacements made before the checks (for model names, see STANDARD below)
+//   optional true for a doc that may not be in ATRIO yet: until the file exists, the build leaves its page
+//            out (and says so in the log) instead of stopping
+//   dropBanner true to leave out a README-style banner at the top of the file (the centred logo, title,
+//            badges and link row), since the site gives the page its own title
+//
+// Images in a doc that are written as HTML (<img>, or <picture> with a dark-mode version) are shown on the
+// page, and a dark-mode version follows the site's light and dark switch. Images stored in ATRIO are copied
+// into the site at build time.
 //
 // Before a page is written, the build checks it against the public-claims rules (model names,
 // machine paths, private project names, and the claims ATRIO does not make). A page that fails
@@ -47,6 +55,32 @@ export const STANDARD = {
 
 /** The documentation section, in sidebar order. */
 export const DOC_GROUPS = [
+	{
+		label: 'Background',
+		items: [
+			{
+				// ATRIO's long README, kept whole after the short public README replaced it.
+				src: 'docs/vision.md',
+				title: 'Why I built this, and the principles in full',
+				description: 'The long form of why ATRIO exists and how it works: why I built it, the organisation, the five principles in full, persistence and the known limitations.',
+				dropBanner: true,
+				optional: true,
+				// The "Intelligence allocation" table's last column names the reference models; the site leaves
+				// that column out, since the "Model tier" column already says each role's tier.
+				tierOnly: [
+					['| Reference model |', '|'],
+					['| --------------- |', '|'],
+					['| Opus            |', '|'],
+					['| Fable           |', '|'],
+					['| Sonnet          |', '|'],
+				],
+				tierNote:
+					'On this site, the column that names the reference model for each tier is left out, because model names change between releases. The repository file names them.',
+				// Known limitations: a sentence that says ATRIO does not claim this.
+				allow: ['this does not establish guaranteed uninterrupted operation'],
+			},
+		],
+	},
 	{
 		label: 'Facts and status',
 		items: [

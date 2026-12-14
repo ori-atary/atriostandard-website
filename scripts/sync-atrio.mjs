@@ -16,6 +16,9 @@ const DOCS = path.resolve('src/content/docs');
 const atrioDir = path.resolve(process.env.ATRIO_DIR ?? '.atrio');
 /** The generated documentation section. It is emptied and rebuilt on every sync. */
 const DOCS_SECTION = path.join(DOCS, 'docs');
+/** Images the synced pages show, copied from the ATRIO checkout on every sync (not committed). */
+const ASSETS = path.resolve('public/atrio-files');
+const ASSETS_URL = 'atrio-files';
 
 /** Each synced page: its file in ATRIO, its route on the site, and its settings (see atrio-docs.mjs). */
 const PAGES = [
@@ -31,7 +34,9 @@ const PAGES = [
  */
 const README_SECTIONS = [
 	{
-		heading: 'Getting started',
+		// The first of these headings that the README has: the long README called the section
+		// "Getting started", the short public README calls it "Quick start".
+		headings: ['Getting started', 'Quick start'],
 		route: 'getting-started',
 		title: 'Getting started',
 		description: 'Install ATRIO, set up your installation profile, establish your first Trio and give your CTO a first request.',
@@ -43,6 +48,22 @@ const README_SECTIONS = [
 		].join('\n'),
 	},
 ];
+
+/** The first of the given level-2 headings that the README has, outside code blocks. */
+function pickHeading(readme, headings) {
+	let inFence = false;
+	const present = [];
+	for (const line of readme.split('\n')) {
+		if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+		if (!inFence && /^## /.test(line)) present.push(line.slice(3).trim().toLowerCase());
+	}
+	const heading = headings.find((h) => present.includes(h.toLowerCase()));
+	if (!heading) {
+		const names = headings.map((h) => `"## ${h}"`).join(' or ');
+		throw new Error(`The ATRIO README has no ${names} section any more. Update README_SECTIONS in scripts/sync-atrio.mjs.`);
+	}
+	return heading;
+}
 
 /** The text under a level-2 heading of the README, up to the next level-2 heading, with its sub-headings promoted. */
 function readmeSection(readme, heading) {
@@ -154,6 +175,52 @@ function rewriteLinks(markdown, page) {
 	});
 }
 
+/**
+ * The README-style banner at the top of a file (the centred logo, title, badges and link row) is left out
+ * on pages that set dropBanner, because the site gives the page its own title and header.
+ */
+function dropBanner(markdown) {
+	return markdown.replace(/^<(p|h1) align="center">[\s\S]*?<\/\1>\n*/gm, '');
+}
+
+/** Copy a file from the ATRIO checkout into the site and return its address, relative to the page. */
+function siteAsset(page, file) {
+	const from = path.join(atrioDir, file);
+	if (!fs.existsSync(from)) throw new Error(`${page.src} shows ${file}, which is not in the ATRIO repository.`);
+	const to = path.join(ASSETS, file);
+	fs.mkdirSync(path.dirname(to), { recursive: true });
+	fs.copyFileSync(from, to);
+	return `${'../'.repeat(page.route.split('/').length)}${ASSETS_URL}/${file}`;
+}
+
+/**
+ * Images written as HTML. Outside code, Markdown here escapes HTML tags, so these are swapped for tokens
+ * and put back as HTML after the escaping. A <picture> with a dark-mode source becomes two images that
+ * follow the site's own light and dark switch. An image with a relative address is copied into the site.
+ */
+function htmlImages(markdown, page) {
+	const html = [];
+	const keep = (h) => `ATRIOHTML${html.push(h) - 1}END`;
+	const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+	const src = (address) => {
+		if (/^https:\/\//.test(address)) return address;
+		return siteAsset(page, path.posix.normalize(path.posix.join(path.posix.dirname(page.src), address)));
+	};
+	const img = (tag, cls) => {
+		const width = attr(tag, 'width');
+		const height = attr(tag, 'height');
+		const size = width && height ? ` width="${width}" height="${height}"` : '';
+		return `<img${cls ? ` class="${cls}"` : ''} src="${src(attr(tag, 'src'))}" alt="${attr(tag, 'alt') ?? ''}"${size} />`;
+	};
+	let out = markdown.replace(/<picture>\s*(<source[^>]*>)\s*(<img[^>]*>)\s*<\/picture>/g, (whole, source, image) => {
+		if (!/prefers-color-scheme:\s*dark/.test(source)) return keep(img(image));
+		const dark = image.replace(/\bsrc="[^"]*"/, `src="${attr(source, 'srcset')}"`);
+		return keep(`<span class="atrio-themed-image">${img(image, 'dark:sl-hidden')}${img(dark, 'light:sl-hidden')}</span>`);
+	});
+	out = out.replace(/^<img\b[^>]*>$/gm, (image) => keep(img(image)));
+	return { markdown: out, restore: (text) => text.replace(/ATRIOHTML(\d+)END/g, (m, i) => html[Number(i)]) };
+}
+
 function frontMatter(page) {
 	const q = (s) => JSON.stringify(s);
 	const lines = ['---', `title: ${q(page.title)}`];
@@ -186,13 +253,19 @@ const commit = execFileSync('git', ['-C', atrioDir, 'rev-parse', 'HEAD']).toStri
 
 // The docs section is rebuilt from scratch, so a line taken out of atrio-docs.mjs takes its page off the site.
 fs.rmSync(DOCS_SECTION, { recursive: true, force: true });
+fs.rmSync(ASSETS, { recursive: true, force: true });
 
 const written = [];
 for (const page of PAGES) {
+	if (page.optional && !fs.existsSync(path.join(atrioDir, page.src))) {
+		console.log(`[sync-atrio] ${page.src} is not in ATRIO yet, so its page is left out until it is (optional in atrio-docs.mjs)`);
+		continue;
+	}
 	const source = fs.readFileSync(path.join(atrioDir, page.src), 'utf8').replace(/\r\n/g, '\n');
 	const heading = source.match(/^#\s+(.*)$/m)?.[1]?.trim();
 	// The site shows the title from front matter, so the file's own first heading is dropped.
 	let body = source.replace(/^#\s+.*\n+/, '');
+	if (page.dropBanner) body = dropBanner(body);
 	for (const [from, to] of page.tierOnly ?? []) body = body.split(from).join(to);
 	const title = page.title ?? heading ?? page.src;
 	checkPublicRules(`${title}\n${body}`, page.src, page.allow);
@@ -203,7 +276,8 @@ for (const page of PAGES) {
 		':::',
 		'',
 	].join('\n');
-	const out = frontMatter({ ...page, title, description }) + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
+	const images = htmlImages(body, page);
+	const out = frontMatter({ ...page, title, description }) + notice + '\n' + images.restore(escapeOutsideCode(rewriteLinks(images.markdown, page)));
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.mkdirSync(path.dirname(outPath), { recursive: true });
 	fs.writeFileSync(outPath, out);
@@ -219,35 +293,40 @@ const overview = [
 	}),
 	`These pages come straight from the [ATRIO repository](${REPO}) at commit \`${commit.slice(0, 7)}\`. The site is rebuilt every day, so they follow the repository. For the operating standard itself, read [the Standard](../standard/).`,
 	'',
-	...DOC_GROUPS.flatMap((group) => [
-		`## ${group.label}`,
-		'',
-		...group.items.map((item) => {
-			const page = written.find((w) => w.src === item.src);
-			const link = `[${page.title}](${relativeRoute('docs', page.route)})`;
-			return page.description ? `- **${link}:** ${escapeOutsideCode(page.description)}` : `- **${link}**`;
-		}),
-		'',
-	]),
+	...DOC_GROUPS.flatMap((group) => {
+		// An optional doc that is not in ATRIO yet has no page, so it has no entry (and an empty group no heading).
+		const pages = group.items.map((item) => written.find((w) => w.src === item.src)).filter(Boolean);
+		if (!pages.length) return [];
+		return [
+			`## ${group.label}`,
+			'',
+			...pages.map((page) => {
+				const link = `[${page.title}](${relativeRoute('docs', page.route)})`;
+				return page.description ? `- **${link}:** ${escapeOutsideCode(page.description)}` : `- **${link}**`;
+			}),
+			'',
+		];
+	}),
 ].join('\n');
 fs.writeFileSync(path.join(DOCS_SECTION, 'index.md'), overview);
 console.log('[sync-atrio] docs overview -> src/content/docs/docs/index.md');
 
 const readme = fs.readFileSync(path.join(atrioDir, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
 for (const section of README_SECTIONS) {
+	const heading = pickHeading(readme, section.headings);
 	const page = { ...section, src: 'README.md' };
 	const notice = [
 		':::note[From the ATRIO repository]',
-		`This page is the "${section.heading}" section of [\`README.md\`](${REPO}/blob/${commit}/README.md) at commit \`${commit.slice(0, 7)}\`, copied when the site was built. The exact commands may change, so this page follows the README.`,
+		`This page is the "${heading}" section of [\`README.md\`](${REPO}/blob/${commit}/README.md) at commit \`${commit.slice(0, 7)}\`, copied when the site was built. The exact commands may change, so this page follows the README.`,
 		':::',
 		'',
 	].join('\n');
-	const body = readmeSection(readme, section.heading);
-	checkPublicRules(body, `README.md "${section.heading}"`, section.allow);
+	const body = readmeSection(readme, heading);
+	checkPublicRules(body, `README.md "${heading}"`, section.allow);
 	const out = frontMatter(page) + section.before + '\n' + notice + '\n' + escapeOutsideCode(rewriteLinks(body, page));
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.writeFileSync(outPath, out);
-	console.log(`[sync-atrio] README.md "${section.heading}" -> src/content/docs/${page.route}.md`);
+	console.log(`[sync-atrio] README.md "${heading}" -> src/content/docs/${page.route}.md`);
 }
 
 // Say which of ATRIO's docs are not on the site, so publishing another one is a one-line decision.

@@ -7,3 +7,5 @@ dist/
 src/content/docs/standard.md
 src/content/docs/docs/
 src/content/docs/getting-started.md
+# Images those pages show, copied from the ATRIO repository at build time
+public/atrio-files/

@@ -10,7 +10,7 @@ Built with [Astro Starlight](https://starlight.astro.build) and deployed to GitH
 - **Written here:** the home page, Why ATRIO, How it works, the five principles, Platform support and
   limitations, and the Build log. Their text is taken from ATRIO's README of December 12, 2026, and each page says so.
 - **Synced from ATRIO at build time:** the Standard (`skills/atrio/STANDARD.md`), Getting started (the README's
-  "Getting started" section) and the Documentation section (`/docs/`), which holds the ATRIO docs listed in
+  "Getting started" section, or "Quick start" in the short README) and the Documentation section (`/docs/`), which holds the ATRIO docs listed in
   `atrio-docs.mjs`. `scripts/sync-atrio.mjs` copies them on every build, and the site is rebuilt every day, so they
   follow the repository. These files are not committed here; change them in ATRIO.
 
@@ -22,6 +22,11 @@ The site only reads the ATRIO repository. It never writes to it.
 2. Add one line for it to a group in `atrio-docs.mjs`, for example `{ src: 'docs/atrio-guard.md' },`. A new group
    is a new `{ label, items }` entry. The sidebar, the Documentation overview and search pick it up from there.
 3. Open a pull request. Its build runs the public-claims check on the page.
+
+A line can mark a doc `optional` when it is not in ATRIO yet: the build leaves its page out until the file
+exists, then publishes it at the next build. Images that a doc writes as HTML (`<img>`, or `<picture>` with a
+dark-mode version) show on the page and follow the site's light and dark switch; images stored in ATRIO are copied
+into the site at build time. The other settings a line can take are listed at the top of `atrio-docs.mjs`.
 
 From then on, edits to that file in ATRIO reach the site at the next daily build, or straight away with
 **Actions > Build and deploy the site > Run workflow**. Every build's log ends with the ATRIO docs that are not on
