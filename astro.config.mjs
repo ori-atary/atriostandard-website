@@ -18,6 +18,13 @@ function standardVersion() {
 }
 const STANDARD_VERSION = standardVersion();
 
+// A doc marked optional in atrio-docs.mjs has a page only once its file is in ATRIO, so the sidebar
+// lists only the docs the sync step wrote.
+const synced = (item) => fs.existsSync(path.resolve('src/content/docs', `${docSlug(item)}.md`));
+const SYNCED_GROUPS = DOC_GROUPS.map((group) => ({ ...group, items: group.items.filter(synced) })).filter(
+	(group) => group.items.length,
+);
+
 // The GitHub Pages workflow passes --site and --base at build time, so the same
 // build works on atriostandard.com and on the github.io address before the
 // custom domain is set. Internal links in the content are relative for the same reason.
@@ -94,7 +101,7 @@ export default defineConfig({
 					label: 'Documentation',
 					items: [
 						{ label: 'Overview', slug: 'docs' },
-						...DOC_GROUPS.map((group) => ({
+						...SYNCED_GROUPS.map((group) => ({
 							label: group.label,
 							items: group.items.map((item) => ({ slug: docSlug(item) })),
 						})),
