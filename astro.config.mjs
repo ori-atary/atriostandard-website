@@ -4,19 +4,11 @@ import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DOC_GROUPS, docSlug } from './atrio-docs.mjs';
+import { findStandardVersion } from './standard-version.mjs';
 
 // The standard's version, read from the heading of the ATRIO checkout that the sync step pulls
-// ("# The ATRIO standard (v2.4, in force since ..."), so the header link follows the standard.
-// Without a checkout, or without a version in the heading, the link shows no version.
-function standardVersion() {
-	const file = path.join(path.resolve(process.env.ATRIO_DIR ?? '.atrio'), 'skills', 'atrio', 'STANDARD.md');
-	try {
-		return fs.readFileSync(file, 'utf8').match(/^#[^\n]*\((v\d+\.\d+), in force since/m)?.[1] ?? null;
-	} catch {
-		return null;
-	}
-}
-const STANDARD_VERSION = standardVersion();
+// (standard-version.mjs), so the header link follows the standard. Without one, the link shows no version.
+const STANDARD_VERSION = findStandardVersion();
 
 // A doc marked optional in atrio-docs.mjs has a page only once its file is in ATRIO, so the sidebar
 // lists only the docs the sync step wrote.

@@ -3,6 +3,12 @@ title: "Platform support and limitations"
 description: "Where ATRIO runs today, what it does not do, and what comes next."
 ---
 
+import { standardVersionNumber } from '../../../standard-version.mjs';
+export const STANDARD_VERSION = standardVersionNumber();
+
+{/* The version comes from the Standard's heading in ATRIO at build time, so a new version needs no edit here. */}
+
+
 ATRIO is an experimental engineering project. This page says plainly what works today, where, and what does not.
 
 ## Platform support
@@ -73,7 +79,7 @@ I do not currently claim that it is universally faster, cheaper or more reliable
 
 ## Project status and roadmap
 
-Version 2.5 of the operating standard is the current baseline.
+Version {STANDARD_VERSION} of the operating standard is the current baseline.
 
 The organisational philosophy is established. My intention is to evolve it based on practical experience and observed failures rather than continuously adding rules for hypothetical problems.
 
