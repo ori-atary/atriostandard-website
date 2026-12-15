@@ -30,10 +30,12 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'ATRIO',
-			// The brand mark: the small cut of the three-people logo. The title text stays beside it, so the image itself is decorative.
-			logo: { src: './src/assets/atrio-mark.svg', alt: '' },
-			// The small cut drawn for 16 and 32 pixels. favicon.png and favicon.ico cover browsers without SVG icons.
-			favicon: '/favicon.svg',
+			// The brand mark: the full three-people logo, as the VS Code extension shows it, at 160 px so it stays sharp
+			// on high-density screens. The title text stays beside it, so the image itself is decorative.
+			logo: { src: './src/assets/atrio-logo.png', alt: '' },
+			// The browser tab icon: the same logo without the chest icons and the code sign, cropped closer so the
+			// people stay readable at 16 and 32 px. favicon.ico holds 16, 32 and 48; favicon.png is the 32 px copy.
+			favicon: '/favicon.ico',
 			description:
 				'Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.',
 			social: [{ icon: 'github', label: 'ATRIO on GitHub', href: 'https://github.com/ori-atary/atrio' }],
