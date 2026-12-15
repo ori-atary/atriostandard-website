@@ -19,7 +19,8 @@ const SECTIONS: [string, (id: string) => boolean][] = [
 /** The order inside a section: the docs follow atrio-docs.mjs; the rest follow this list. */
 const ORDER = [
 	'index', 'why', 'getting-started', 'platform-support',
-	'how-it-works/organisation', 'how-it-works/work-and-review', 'how-it-works/persistence', 'how-it-works/governance',
+	'how-it-works/organisation', 'how-it-works/work-and-review', 'how-it-works/work-cycle', 'how-it-works/handoffs',
+	'how-it-works/persistence', 'how-it-works/governance',
 	'principles', 'principles/autonomous-in-execution', 'principles/persistent-organisation',
 	'principles/policy-and-mechanism', 'principles/reality-wins', 'principles/meaningful-involvement',
 	'standard', 'docs', ...DOC_GROUPS.flatMap((g) => g.items.map(docSlug)),

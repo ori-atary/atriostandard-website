@@ -51,6 +51,8 @@ Each persistent role maintains its own durable state file, including relevant:
 - Lessons and local operating procedures.
 - Recovery information.
 
+Between hand-overs, a role brings its state file up to date whenever a piece of work ends and a wait begins. A compaction can come with no hand-over, and the window then boots from the file as it was last written.
+
 Runtime session ownership is maintained separately from institutional knowledge.
 
 This distinction allows a role's accumulated knowledge to survive even when its underlying session needs to be replaced.
@@ -81,10 +83,11 @@ The standard defines mechanisms for:
 | Duplicate instructions   | Unique message identities and deduplication.          |
 | Stale sessions           | Session-aware guards where available.                 |
 | Interrupted work         | Recovery through actual repository and project state. |
+| Work that must wait      | A hold message names what waits; the message that ends it names the hold. |
 | Outdated reviews         | Commit-bound review evidence and integration checks.  |
 | Institutional learning   | Controlled updates to local procedures and lessons.   |
 
-These mechanisms have different levels of enforcement depending on the installation and project configuration.
+These mechanisms have different levels of enforcement depending on the installation and project configuration. How the roles' records and messages work is on [Briefs, messages and handoffs](../handoffs/).
 
 Lessons from previous work can improve local operating procedures. However, agents cannot independently relax the governing rules under which they operate.
 
@@ -92,4 +95,4 @@ The intention is for the organisation to become more capable over time without b
 
 ---
 
-<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The state file between hand-overs and the hold follow [the Standard](../../standard/) as of version 2.6, December 15, 2026.</small>
