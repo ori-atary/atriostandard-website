@@ -72,6 +72,8 @@ export default defineConfig({
 					items: [
 						{ label: 'The organisation', link: '/how-it-works/organisation/' },
 						{ label: 'How work flows', link: '/how-it-works/work-and-review/' },
+						{ label: 'The work cycle and the board', link: '/how-it-works/work-cycle/' },
+						{ label: 'Briefs, messages and handoffs', link: '/how-it-works/handoffs/' },
 						{ label: 'Persistence', link: '/how-it-works/persistence/' },
 						{ label: 'Governance and assurance', link: '/how-it-works/governance/' },
 					],

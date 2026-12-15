@@ -5,7 +5,7 @@
 <figure class="atrio-figure">
 	<svg class="dg" style="max-width: 32rem" viewBox="0 0 500 710" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
 		<title id="flow-title">How work flows in ATRIO</title>
-		<desc id="flow-desc">You set the intent. The CTO turns it into an outcome and a brief. The Team Lead challenges and plans the work, consulting the Architect when needed. A worker implements and tests. The reviewer checks value and placement first; a failure goes back to the Team Lead. Then the reviewer checks engineering quality; corrections go back to the worker. Accepted work goes to the Team Lead for CI and integration, then to the CTO for product acceptance; if the outcome is not met, it goes back to the brief. Accepted work reaches you, with acceptance at milestones.</desc>
+		<desc id="flow-desc">You set the intent. The CTO turns it into an outcome and a brief, and when needed consults the Architect before the brief is written. The Team Lead challenges and plans the work, consulting the Architect when needed. A worker implements and tests. The reviewer checks value and placement first; a failure goes back to the Team Lead. Then the reviewer checks engineering quality; corrections go back to the worker. Accepted work goes to the Team Lead for CI and integration, then to the CTO for product acceptance; if the outcome is not met, it goes back to the brief. Accepted work reaches you, with acceptance at milestones.</desc>
 		<defs>
 			<marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 				<path d="M0,0 L10,5 L0,10 z" class="dg-head"></path>
@@ -23,6 +23,9 @@
 		<text x="280.0" y="480" class="dg-label" text-anchor="start">accepted</text>
 		<text x="280.0" y="640" class="dg-label" text-anchor="start">accepted</text>
 		<path d="M122,195 H148" class="dg-edge" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"></path>
+		<path d="M65,168 V115 H148" class="dg-edge" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"></path>
+		<text x="70" y="94" class="dg-label" text-anchor="middle">when needed,</text>
+		<text x="70" y="108" class="dg-label" text-anchor="middle">before the brief</text>
 		<g>
 			<rect x="10" y="170" width="110" height="50" rx="10" class="dg-box dg-leader"></rect>
 			<text x="65.0" y="191" class="dg-name" text-anchor="middle">Architect</text>

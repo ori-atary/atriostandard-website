@@ -1,6 +1,6 @@
 ---
 title: "How work flows"
-description: "From your intent to accepted work: the brief, the challenge, the implementation, the two-stage independent review and integration."
+description: "From your intent to accepted work: the brief, the challenge, the implementation, the two-stage independent review, integration and acceptance."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -11,13 +11,13 @@ import WorkFlowDiagram from '../../../components/WorkFlowDiagram.astro';
 <Steps>
 
 1. **You (CEO):** set the intent.
-2. **CTO:** turns it into an outcome and a brief.
-3. **Team Lead:** challenges the work and plans it, consulting the **Architect** when needed.
+2. **CTO:** builds an outcome and a brief from your request and the project's records. It may consult the **Architect** first when needed, for example when a request looks doubtful. It asks you, in one message, for any decision the brief needs.
+3. **Team Lead:** challenges the work and plans it in the brief's lane file, consulting the **Architect** when needed.
 4. **Worker:** implements and tests.
 5. **Reviewer, stage 1:** value and placement. A failure goes back to the Team Lead.
 6. **Reviewer, stage 2:** engineering quality. Corrections go back to the worker.
-7. **Team Lead:** CI and integration.
-8. **CTO:** product acceptance. If the outcome is not met, the work goes back to the brief.
+7. **Team Lead:** CI and integration. At each merge it names the docs the merge made untrue, and the Architect corrects them.
+8. **CTO:** product acceptance, written as the brief's last part. If the outcome is not met, the work goes back to the brief.
 9. **You (CEO):** strategic visibility, and acceptance at milestones.
 
 </Steps>
@@ -41,6 +41,42 @@ Workers implement the work in isolated Git worktrees, test their changes and sub
 The Team Lead owns engineering acceptance and integration. The CTO owns product acceptance. Production releases are subject to separately defined authority and requirements.
 
 A successfully merged pull request does not necessarily mean that we have delivered something valuable.
+
+## The brief, in the Standard
+
+*This section summarises the [Standard](../../standard/#4-how-work-flows), section 4.*
+
+Work opens with a brief. The CTO builds it from the request and the project's records; it never just passes the request on. Every brief has an id, and that id goes on every message, branch, pull request and report the work produces.
+
+**The short form** is the floor for every brief:
+
+- its status and authority, with a line on what it does **not** authorise;
+- its grounding;
+- the outcome;
+- the Definition of Done;
+- the budget;
+- what is out of scope;
+- the decisions it needs from you, or "none".
+
+**Grounding.** The brief lists the facts about the project that the work rests on, and marks each one:
+
+| Mark | Meaning |
+| --- | --- |
+| exists | read at its source |
+| designed | decided and recorded, not built yet |
+| new | this work makes it |
+| inferred | concluded from something read |
+| unverified | not read |
+
+An inferred or unverified fact is checked at its source before the brief goes out, or the brief's first step checks it. The duty is the honest mark.
+
+**The full form** is for high-assurance work and for work that needs more than one lane. It has two halves: the CTO's brief, and the Team Lead's lane file. It adds definitions, the findings to fix first, the hard lines, operations and privacy, and the brief's own weak spots. The Team Lead's half holds what is reused, the method and how it fits the architecture's standing rules, the contracts between lanes (one owner for each shared file), the testing, and the phases with their sizes and estimate. No lane opens before both halves exist.
+
+**Your decisions come together.** The CTO asks you for the decisions a brief needs in one message, each with its options and a recommended default, and records your answer before a lane opens. A default takes effect only by your answer, and it never weakens a recorded decision, an invariant or a gate. What the CTO may decide itself, it decides and records without asking.
+
+**From lane to acceptance.** A worker's brief points to the brief and the lane file, and never retells them. The Team Lead's report to the CTO is up to five lines and points to the report in the lane file: each item of the Definition of Done, met or not, with its evidence; the merges; the measured cost beside the estimate; the findings outside the lanes; and what was not done. The CTO's acceptance is the brief's last part: accepted or sent back, the evidence read, what was met against the outcome, each limit accepted and by whom, and the measured cost beside the estimate.
+
+How the pieces pass between the roles is on [Briefs, messages and handoffs](../handoffs/). Where a brief comes from, and what happens after it, is on [The work cycle and the board](../work-cycle/).
 
 ## Independent review
 
@@ -75,6 +111,8 @@ For high-assurance work, the reviewer must also produce evidence independent of 
 
 Using different models can provide useful diversity in reasoning, but two models agreeing with each other does not establish that either is correct.
 
+The reviewer's brief names the brief, the branch, the head commit and the class, and never the Team Lead's conclusion. Its result opens with what the change does and the stage-1 answer, lists Must fix, Should fix and Nice to have, gives the evidence with the checks it ran, and ends with the verdict, the head it read and a "Not checked" line.
+
 Review results are tied to the commits they examined. Blocking findings must be resolved or individually waived by the appropriate authority before integration, where the standard permits such waivers.
 
 ## Engineering philosophy
@@ -101,4 +139,4 @@ The worker and reviewer rules adapt ideas from the [Ponytail](https://github.com
 
 ---
 
-<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The steps, "The brief, in the Standard" and the reviewer's result follow [the Standard](../../standard/) as of version 2.6, December 15, 2026.</small>

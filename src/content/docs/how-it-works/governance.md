@@ -30,12 +30,14 @@ The organisation separates product authority, engineering authority and implemen
 | Strategic direction and governing rules        | CEO                                   |
 | Roadmap, priorities and delegated budgets      | CTO                                   |
 | Product acceptance                             | CTO                                   |
-| Architectural consultation                     | Architect                             |
+| The architecture's standing rules: boundaries, conventions, interfaces, dependencies | Architect                             |
 | Engineering decisions within an approved brief | Team Lead                             |
 | Implementation                                 | Worker                                |
 | Independent verification                       | Reviewer                              |
 | Code integration                               | Team Lead                             |
 | Production release                             | CEO or explicitly delegated authority |
+
+The Architect decides the architecture's standing rules and records each in the docs before it binds. A change that moves scope, cost or order goes to the CTO first, and a new design or a major commitment is yours. When a brief needs to depart from a standing rule, the Team Lead asks before building, and the Architect changes the rule, records an exception or says no. The full table is in [the Standard](../../standard/#2-authority).
 
 The objective is to establish clear boundaries that do not depend entirely on an agent's willingness to follow instructions.
 
@@ -90,4 +92,4 @@ The objective is not to remove the human from software engineering. It is to mak
 
 ---
 
-<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026.</small>
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The authority table and the paragraph under it follow [the Standard](../../standard/) as of version 2.6, December 15, 2026.</small>
