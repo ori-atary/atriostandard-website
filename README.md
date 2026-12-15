@@ -8,7 +8,8 @@ Built with [Astro Starlight](https://starlight.astro.build) and deployed to GitH
 ## Where the content comes from
 
 - **Written here:** the home page, Why ATRIO, How it works, the five principles, Platform support and
-  limitations, and the Build log. Their text is taken from ATRIO's README of December 12, 2026, and each page says so.
+  limitations, and the Build log. Their text is taken from ATRIO's README of December 12, 2026, and each page says so. The standard's version on Platform support and in the header is read from the Standard's heading at
+  build time (`standard-version.mjs`), and the build stops if it cannot read it.
 - **Synced from ATRIO at build time:** the Standard (`skills/atrio/STANDARD.md`), Getting started (the README's
   "Getting started" section, or "Quick start" in the short README) and the Documentation section (`/docs/`), which holds the ATRIO docs listed in
   `atrio-docs.mjs`. `scripts/sync-atrio.mjs` copies them on every build, and the site is rebuilt every day, so they
