@@ -30,9 +30,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'ATRIO',
-			// The brand mark. The title text stays beside it, so the image itself is decorative.
-			logo: { src: './src/assets/atrio-mark.png', alt: '' },
-			favicon: '/favicon.png',
+			// The brand mark: the small cut of the three-people logo. The title text stays beside it, so the image itself is decorative.
+			logo: { src: './src/assets/atrio-mark.svg', alt: '' },
+			// The small cut drawn for 16 and 32 pixels. favicon.png and favicon.ico cover browsers without SVG icons.
+			favicon: '/favicon.svg',
 			description:
 				'Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.',
 			social: [{ icon: 'github', label: 'ATRIO on GitHub', href: 'https://github.com/ori-atary/atrio' }],
@@ -43,8 +44,9 @@ export default defineConfig({
 			},
 			head: [
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#173c59' } },
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.png', type: 'image/png', sizes: '32x32' } },
 				// public/apple-touch-icon.png needs no link tag: phones look for it at the site root.
-				// The link preview uses the story illustration (public/og-image.png). Swap that file to change it.
+				// The link preview uses the full logo (public/og-image.png, 1280x640). Swap that file to change it.
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://atriostandard.com/og-image.png' } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
