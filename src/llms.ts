@@ -8,7 +8,7 @@ export type Page = { entry: CollectionEntry<'docs'>; url: string; section: strin
 
 /** Sections in sidebar order; each page goes in the first section whose test matches its id. */
 const SECTIONS: [string, (id: string) => boolean][] = [
-	['Start here', (id) => ['index', 'why', 'getting-started', 'platform-support'].includes(id)],
+	['Start here', (id) => ['index', 'why', 'getting-started', 'install-plugin', 'platform-support'].includes(id)],
 	['How it works', (id) => id.startsWith('how-it-works/')],
 	['The five principles', (id) => id === 'principles' || id.startsWith('principles/')],
 	['The Standard', (id) => id === 'standard'],
@@ -18,7 +18,7 @@ const SECTIONS: [string, (id: string) => boolean][] = [
 
 /** The order inside a section: the docs follow atrio-docs.mjs; the rest follow this list. */
 const ORDER = [
-	'index', 'why', 'getting-started', 'platform-support',
+	'index', 'why', 'getting-started', 'install-plugin', 'platform-support',
 	'how-it-works/organisation', 'how-it-works/work-and-review', 'how-it-works/work-cycle', 'how-it-works/handoffs',
 	'how-it-works/persistence', 'how-it-works/governance',
 	'principles', 'principles/autonomous-in-execution', 'principles/persistent-organisation',

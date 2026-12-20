@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ATRIO_REPO as REPO, STANDARD, DOC_GROUPS, docSlug } from '../atrio-docs.mjs';
+import { PLUGIN, v, unconfirmed, pluginPageMode } from '../launch.mjs';
 
 const DOCS = path.resolve('src/content/docs');
 const atrioDir = path.resolve(process.env.ATRIO_DIR ?? '.atrio');
@@ -327,6 +328,42 @@ for (const section of README_SECTIONS) {
 	const outPath = path.join(DOCS, `${page.route}.md`);
 	fs.writeFileSync(outPath, out);
 	console.log(`[sync-atrio] README.md "${heading}" -> src/content/docs/${page.route}.md`);
+}
+
+// The "Install as a plugin" page (launch.mjs). Its source is kept out of the build, and it is copied in only when
+// PLUGIN.live is true, or for a local preview (ATRIO_PLUGIN_PAGE=preview). A live page must have every value
+// confirmed, and the site must no longer say there is no plugin.
+const PLUGIN_PAGE_SRC = path.resolve('src/launch/install-plugin.mdx');
+const PLUGIN_PAGE_OUT = path.join(DOCS, 'install-plugin.mdx');
+fs.rmSync(PLUGIN_PAGE_OUT, { force: true });
+const pluginMode = pluginPageMode();
+if (pluginMode === 'off') {
+	console.log('[sync-atrio] Install as a plugin: off until launch day (PLUGIN.live in launch.mjs), so the page is not built');
+} else {
+	if (pluginMode === 'live') {
+		const open = unconfirmed();
+		if (open.length) {
+			throw new Error(
+				`launch.mjs: PLUGIN.live is true, but these values are still marked tbc(): ${open.map(([k]) => k).join(', ')}. Confirm each one, or set live back to false.`,
+			);
+		}
+		if (PLUGIN.disclosureChecked !== true) {
+			throw new Error('launch.mjs: PLUGIN.live is true, but disclosureChecked is not true. Compare the page with the plugin README first.');
+		}
+		for (const file of ['src/content/docs/platform-support.mdx', 'src/llms.ts']) {
+			const text = fs.readFileSync(path.resolve(file), 'utf8');
+			const hit = text.match(/There is no plugin today|There is no plugin yet/);
+			if (hit) throw new Error(`${file} still says "${hit[0]}", but the plugin page is live. Update it in the same pull request.`);
+		}
+	}
+	// A section marked section:<field> is left out when that field is null.
+	let page = fs.readFileSync(PLUGIN_PAGE_SRC, 'utf8').replace(
+		/\{\/\* section:(\w+)[^*]*\*\/\}\n([\s\S]*?)\{\/\* end-section:\1 \*\/\}\n/g,
+		(whole, key, body) => (v(PLUGIN[key]) == null ? '' : body),
+	);
+	checkPublicRules(page, 'src/launch/install-plugin.mdx', ['not a security boundary']);
+	fs.writeFileSync(PLUGIN_PAGE_OUT, page);
+	console.log(`[sync-atrio] Install as a plugin (${pluginMode}) -> src/content/docs/install-plugin.mdx`);
 }
 
 // Say which of ATRIO's docs are not on the site, so publishing another one is a one-line decision.

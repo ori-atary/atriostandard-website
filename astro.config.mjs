@@ -10,6 +10,10 @@ import { findStandardVersion } from './standard-version.mjs';
 // (standard-version.mjs), so the header link follows the standard. Without one, the link shows no version.
 const STANDARD_VERSION = findStandardVersion();
 
+// The "Install as a plugin" page is in the site only when the sync step copied it in (launch.mjs), so its sidebar
+// entry follows the file.
+const PLUGIN_PAGE = fs.existsSync(path.resolve('src/content/docs/install-plugin.mdx'));
+
 // A doc marked optional in atrio-docs.mjs has a page only once its file is in ATRIO, so the sidebar
 // lists only the docs the sync step wrote.
 const synced = (item) => fs.existsSync(path.resolve('src/content/docs', `${docSlug(item)}.md`));
@@ -68,6 +72,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Why ATRIO', link: '/why/' },
 						{ label: 'Getting started', link: '/getting-started/' },
+						...(PLUGIN_PAGE ? [{ label: 'Install as a plugin', link: '/install-plugin/' }] : []),
 						{ label: 'Platform support and limitations', link: '/platform-support/' },
 					],
 				},
