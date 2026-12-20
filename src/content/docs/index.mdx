@@ -25,6 +25,8 @@ hero:
 
 import { Card, CardGrid, LinkButton, LinkCard, Steps, Aside } from '@astrojs/starlight/components';
 import TrioDiagram from '../../components/TrioDiagram.astro';
+import { releaseVersionNumber } from '../../../standard-version.mjs';
+export const RELEASE_VERSION = releaseVersionNumber();
 
 {/*
   Demo video slot: the launch plan puts a 30-second demo here. It is left out
@@ -115,8 +117,9 @@ ATRIO's reference implementation is two Claude Code skills, `/atrio` and `/compa
 </Steps>
 
 <Aside type="caution" title="Platform support today">
-	Windows 11 is the only platform with full tests and real use. On Linux in WSL the installer and its tests pass,
-	but no role has been run there yet. macOS is untested. Linux and macOS support is the next milestone.
+	Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes
+	in ATRIO's public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite;
+	no role has run on Linux yet. macOS is untested. The newest release is v{RELEASE_VERSION}.
 	[See platform support and limitations](platform-support/).
 </Aside>
 
