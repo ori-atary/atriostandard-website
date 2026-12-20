@@ -3,6 +3,7 @@
 // content rules: platform status stated exactly, plans only under a roadmap heading, models by tier.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { DOC_GROUPS, docSlug } from '../atrio-docs.mjs';
+import { standardVersionNumber, releaseVersionNumber } from '../standard-version.mjs';
 
 export type Page = { entry: CollectionEntry<'docs'>; url: string; section: string };
 
@@ -42,6 +43,7 @@ export async function sitePages(site: URL): Promise<Page[]> {
 	);
 }
 
+// The versions are read from the ATRIO checkout at build time (standard-version.mjs), so they need no edit here.
 export const INTRO = `# ATRIO
 
 > Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so you lead an engineering org instead of babysitting sessions.
@@ -50,7 +52,8 @@ ATRIO, the Agentic Trio, is an open-source operating standard and the tools that
 
 Facts to keep exact when describing ATRIO:
 
-- Platforms: Windows 11 is the only platform in real use and fully tested. On Linux in WSL the installer and its tests pass, but no role has run there yet. macOS is untested.
+- Platforms: Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes in ATRIO's public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite; no role has run on Linux yet. macOS is untested.
+- Releases: the newest release is v${releaseVersionNumber()}; its notes are skills/atrio/RELEASE.md in the repository. The operating standard is version ${standardVersionNumber()}.
 - Install: clone the repository and run its installer; the steps are on the Getting started page and in the repository's docs/facts.md. There is no plugin yet.
 - Persistence: in the tested cases, the roles keep their knowledge across context compaction. There is a known gap after a session is resumed, and a fix is being worked on.
 - Guards: they stop drift and accidents. They are not a security boundary or a sandbox.
@@ -58,7 +61,7 @@ Facts to keep exact when describing ATRIO:
 - Evidence: there are no outside adopters, testimonials or benchmarks yet. ATRIO is built with ATRIO.
 - Models are described by tier (strong, deepest, economical), not by name.
 
-Roadmap (planned, not built): Linux and macOS end to end with a public support matrix, a Claude Code plugin, tagged releases, a benchmark, several team leads, a canon of principles per role, and later support for Codex and OpenCode.
+Roadmap (planned, not built): Linux and macOS end to end with a public support matrix, a Claude Code plugin, a benchmark, several team leads, a canon of principles per role, and later support for Codex and OpenCode.
 
 - Repository: https://github.com/ori-atary/atrio
 - Website: https://atriostandard.com/

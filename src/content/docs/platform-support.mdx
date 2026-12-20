@@ -3,23 +3,27 @@ title: "Platform support and limitations"
 description: "Where ATRIO runs today, what it does not do, and what comes next."
 ---
 
-import { standardVersionNumber } from '../../../standard-version.mjs';
+import { standardVersionNumber, releaseVersionNumber } from '../../../standard-version.mjs';
 export const STANDARD_VERSION = standardVersionNumber();
+export const RELEASE_VERSION = releaseVersionNumber();
 
-{/* The version comes from the Standard's heading in ATRIO at build time, so a new version needs no edit here. */}
+{/* The versions come from ATRIO at build time (the Standard's heading and the release notes' "version:" line), so a new version needs no edit here. */}
 
 
 ATRIO is an experimental engineering project. This page says plainly what works today, where, and what does not.
 
 ## Platform support
 
-| Platform | Installer | Roles in real use | Status |
-| --- | --- | --- | --- |
-| Windows 11 with Git for Windows | Tested | Yes | Reference platform, fully tested |
-| Linux (WSL) | Installer and its tests pass | Not yet | Partly tested |
-| macOS | Untested | Not yet | Not yet supported |
+Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes in ATRIO's public check on an Ubuntu runner since December 20, 2026, and an outside review in December 2026 ran the installer and the suite; no role has run on Linux yet. macOS is untested.
 
-Other operating systems and agent environments should not be considered supported until their installation and runtime behaviours have been verified. Linux and macOS support is the next milestone.
+| Platform | Installer | Test suite | Roles in real use |
+| --- | --- | --- | --- |
+| Windows 11 with Git for Windows | Seen working live | Passes | Yes |
+| Linux in WSL 2 | Seen working live, before releases | An early suite only | Not yet |
+| Linux | Run once by an outside review | Passes in the public check on Ubuntu, since December 20, 2026 | Not yet |
+| macOS | Untested | Never run | Not yet |
+
+Other operating systems and agent environments should not be considered supported until their installation and runtime behaviours have been seen working live. The full table, part by part, is in ATRIO's [facts page](../docs/facts/#platforms).
 
 ## Harnesses
 
@@ -65,11 +69,11 @@ Verified observations and unresolved questions are maintained in [Harness facts]
 
 ### Installation and platform support
 
-The installer runs on Windows and on Linux. Windows 11 is the only platform with full tests and real use. On Linux in WSL, the installer and its tests pass, but no role has been run there. macOS is untested.
+The installer runs on Windows and on Linux. Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the suite passes in the public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite; no role has run on Linux yet. macOS is untested.
 
 The installation profile is created from an example and still has to be completed by hand. A fully guided first-time installation and broader platform support remain areas for improvement.
 
-Other operating systems and agent environments should not be considered supported until their installation and runtime behaviours have been verified.
+Other operating systems and agent environments should not be considered supported until their installation and runtime behaviours have been seen working live.
 
 ### Empirical validation
 
@@ -79,7 +83,7 @@ I do not currently claim that it is universally faster, cheaper or more reliable
 
 ## Project status and roadmap
 
-Version {STANDARD_VERSION} of the operating standard is the current baseline.
+The newest release is v{RELEASE_VERSION} ([what it changed](https://github.com/ori-atary/atrio/blob/main/skills/atrio/RELEASE.md)). Version {STANDARD_VERSION} of the operating standard is the current baseline; a release can leave the standard's text unchanged, so the two numbers can differ.
 
 The organisational philosophy is established. My intention is to evolve it based on practical experience and observed failures rather than continuously adding rules for hypothetical problems.
 
@@ -95,6 +99,8 @@ The organisational philosophy is established. My intention is to evolve it based
 - [x] Harness behaviour documentation.
 - [x] Session ownership and seat documentation.
 - [x] Adoption, migration and architecture documentation.
+- [x] Tagged releases with release notes, the newest v{RELEASE_VERSION}.
+- [x] A public facts page in the repository: install commands, prerequisites, platforms and limitations in one place ([Facts](../docs/facts/)).
 
 ### Next
 
@@ -122,8 +128,6 @@ None of these exists yet. They are listed so you know where ATRIO is heading, no
 
 - ATRIO working end to end on Linux and macOS, with a public support matrix. macOS will be shown through CI runners.
 - ATRIO as a Claude Code plugin. There is no plugin today; install from the repository as in [Getting started](../getting-started/).
-- Tagged releases with readable release notes.
-- A public facts page in the repository: install commands, prerequisites, platforms and limitations in one place.
 - A benchmark. None has been run yet.
 - Several team leads in one organisation.
 - A canon of principles for each role.
@@ -133,4 +137,4 @@ None of these exists yet. They are listed so you know where ATRIO is heading, no
 
 ---
 
-<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026.</small>
+<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026. The platform lines and the table follow the README's "Known limitations" and [docs/facts.md](https://github.com/ori-atary/atrio/blob/a23b727a17d916d72433544a23ba7cbc87a9dd89/docs/facts.md#platforms), "Platforms", at commit a23b727, December 20, 2026.</small>
