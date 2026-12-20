@@ -1,0 +1,147 @@
+---
+title: "Install as a plugin"
+description: "Install ATRIO as a Claude Code plugin from Anthropic's directory, see what it runs and writes in your project, and when to use the installer instead."
+---
+
+{/*
+  This file is not built from here. The sync step copies it to src/content/docs/install-plugin.mdx when PLUGIN.live in
+  launch.mjs is true (or in a local preview), so the import paths below are written for that place. See launch.mjs.
+*/}
+
+import { Aside, Code, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { PLUGIN, v, unconfirmed, pluginPageMode } from '../../../launch.mjs';
+
+export const NAME = v(PLUGIN.name);
+export const ENTRY = `/${NAME}:${v(PLUGIN.entrySkill)}`;
+export const MARKET = v(PLUGIN.ownMarketplace);
+export const DIRECTORY = v(PLUGIN.directoryUrl);
+export const MIGRATION = v(PLUGIN.migration);
+export const FOLDER_URL = `https://github.com/ori-atary/atrio/tree/main/${v(PLUGIN.folder)}`;
+export const PREVIEW = pluginPageMode() === 'preview';
+export const OPEN = unconfirmed();
+
+{PREVIEW && (
+	<Aside type="danger" title="Preview: not on the live site">
+		This page is built only in a local preview. It goes live when <code>PLUGIN.live</code> in <code>launch.mjs</code> is set to
+		true on launch day. These values are still to confirm:
+		<ul>
+			{OPEN.map(([key, note]) => (
+				<li><strong>{key}</strong>: {note}</li>
+			))}
+		</ul>
+	</Aside>
+)}
+
+Agents write the code. You keep the decisions. ATRIO gives Claude Code a persistent CTO, Architect and Team Lead, so
+you lead an engineering org instead of babysitting sessions.
+
+ATRIO is a Claude Code plugin in Anthropic's directory. The plugin brings ATRIO's skills to Claude Code. Your
+organisation is set up when you run its entry skill, <code>{ENTRY}</code>, in a project of your own.
+
+<Aside type="caution" title="Where ATRIO runs today">
+	{v(PLUGIN.platforms)} See [Platform support and limitations](../platform-support/).
+</Aside>
+
+## Before you install
+
+- **Claude Code** {v(PLUGIN.claudeCodeVersion)} or later.
+- **Git.** On Windows, Git for Windows: ATRIO's hooks run in its Git Bash.
+- **Python 3.13 or later.** ATRIO's tools are Python scripts that use the standard library only. Many systems ship an
+  older Python, so check yours with `python3 --version` (on Windows, `py --version`) before you start.
+- **A Git repository** you want to run ATRIO in.
+
+The model and context settings ATRIO needs are in [ATRIO: the facts](https://github.com/ori-atary/atrio/blob/main/docs/facts.md#prerequisites),
+under "Prerequisites".
+
+## Install from Anthropic's directory
+
+Anthropic's directory is the catalogue of plugins on claude.ai. A plugin you add there is on your claude.ai account,
+and Claude Code downloads it the next time you start it.
+
+<Steps>
+
+1. Open ATRIO in the directory on claude.ai{DIRECTORY ? <> (<a href={DIRECTORY}>ATRIO's listing</a>)</> : null} and add it to your account.
+
+2. Start Claude Code in your terminal, signed in with the same claude.ai account. It downloads the plugin in the
+   background. If it says `Plugins changed. Run /reload-plugins to activate.`, run that command, or start Claude Code
+   again.
+
+3. Check that the plugin is there. In your shell:
+
+   <Code code="claude plugin list" lang="sh" />
+
+   ATRIO is listed as <code>{NAME}@synced</code>.
+
+4. Open Claude Code in your project and type <code>{ENTRY}</code>. It sets up your organisation in that project and
+   reports what it wrote.
+
+</Steps>
+
+<Aside type="note" title="When the plugin does not appear">
+	Claude Code downloads plugins from claude.ai only in a terminal session signed in with your claude.ai account,
+	from version 2.1.273. A session that signs in with an API key or a token instead does not download them. Anthropic's
+	[guide to synced plugins](https://code.claude.com/docs/en/plugins/loading#plugins-synced-from-claude-ai) lists
+	every case.
+</Aside>
+
+{/* section:ownMarketplace (the sync step leaves this section out when PLUGIN.ownMarketplace is null) */}
+
+## Install from Claude Code
+
+The ATRIO repository is also a plugin marketplace of its own. Use it when you do not sign in to Claude Code with a
+claude.ai account. One command adds the marketplace and installs the plugin:
+
+<Tabs syncKey="where">
+	<TabItem label="In a Claude Code session">
+		<Code code={`/plugin install ${NAME} --marketplace ${MARKET.source}`} lang="text" />
+	</TabItem>
+	<TabItem label="In your shell">
+		<Code code={`claude plugin install ${NAME} --marketplace ${MARKET.source}`} lang="sh" />
+	</TabItem>
+</Tabs>
+
+The plugin is installed for you, in every project on this machine. To install it for one repository only, run the
+shell command in that repository with `--scope local` at the end. Updates from this marketplace are off by default, so
+update with <code>{`claude plugin update ${NAME}@${MARKET.name}`}</code>.
+
+{/* end-section:ownMarketplace */}
+
+## What ATRIO runs, writes and sends
+
+Installing the plugin adds ATRIO's skills to Claude Code and nothing else. The changes below happen when you run{' '}
+<code>{ENTRY}</code> in a project, and the skill reports each one.
+
+- **Runs:** Python scripts from the plugin, such as the set-up, start-load and gauge scripts, and `git`.
+- **Writes hooks into your project's settings:** a `PreToolUse` guard in `.claude/settings.json`, hooks in each role
+  skill's front matter, and the context gauge's entries in `.claude/settings.local.json`.
+- **Copies tools into your project:** the guard, a paths helper, a check and the merge tool, into
+  `.claude/atrio/tools/`.
+- **Pushes to your project's own remote:** the merge tool runs `git fetch` and `git push` there.
+- **Writes a profile** {v(PLUGIN.profileLocation)}.
+- **Sends nothing anywhere else.**
+
+The guards stop drift and accidents. They are not a security boundary against a determined agent. Read
+[Platform support and limitations](../platform-support/) before you adopt ATRIO in a project that matters.
+
+## Update and remove
+
+A plugin from the directory updates when a new version is published there. Claude Code downloads it the next time it
+starts.
+
+To turn the plugin off in Claude Code, run this in your shell:
+
+<Code code={`claude plugin disable ${NAME}@synced`} lang="sh" />
+
+To remove it everywhere, remove it from your account on claude.ai. Hooks and tools that <code>{ENTRY}</code> wrote into a
+project stay in that project's files until you take them out.
+
+## Install from the repository instead
+
+The installer is the other way in, for development or a machine without the directory. It clones the ATRIO
+repository and links the skills into your Claude Code folder. Its steps are in [Getting started](../getting-started/).
+
+{/* section:migration (left out when PLUGIN.migration is null) */}
+**Moving from the installer to the plugin:** {MIGRATION}
+{/* end-section:migration */}
+
+<LinkCard title="The plugin's folder in the ATRIO repository" href={FOLDER_URL} description="Its README, its manifest and every file it runs." />

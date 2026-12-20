@@ -9,3 +9,5 @@ src/content/docs/docs/
 src/content/docs/getting-started.md
 # Images those pages show, copied from the ATRIO repository at build time
 public/atrio-files/
+# The "Install as a plugin" page, copied from src/launch/ only when launch.mjs turns it on
+src/content/docs/install-plugin.mdx
