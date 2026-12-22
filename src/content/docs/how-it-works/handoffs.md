@@ -5,7 +5,7 @@ description: "How the CEO, CTO, Architect, Team Lead, workers and reviewers pass
 
 *This page summarises [the Standard](../../standard/), sections 7, 13 and 15.*
 
-You, the CTO, the Architect, the Team Lead, and the Team Lead's workers and reviewers pass work between them. Each leadership role's own helper answers only to that role. Every pass is a request and its answer, and each one is a written record with one writer. A message only points to the record.
+Work passes between you, the CTO, the Architect, the Team Lead, and the Team Lead's workers and reviewers. Each leadership role's own helper answers only to that role. Every pass is a request and its answer, and each one is a written record with one writer. A message only points to the record.
 
 ## The file is the record; the message is a pointer
 
@@ -16,7 +16,7 @@ A message between role windows reaches its session but carries no read receipt, 
 - Each consequential message has its own id and a kind: **brief, scope, ruling, stop, hold** or **seat**. A hold names what must wait, and the message that ends it names the hold.
 - The receiver acknowledges by message id, and acts once per id. A retry resends the same id, and the receiver keeps the ids it has handled in its state file, so a retry that arrives after a compaction is not acted on twice.
 - A sender that gets no acknowledgement resends once when the receiver goes idle; after that it records the gap and raises it at its next check-in. Nothing waits on a clock to deliver or answer a message.
-- Inside a brief, the Team Lead messages the CTO at milestones, not at each step. A lane's opening, verdict, fix round or merge is a dated line in the lane file.
+- Inside a brief, the Team Lead messages the CTO at milestones, not at each step. These are reporting points, not your milestones. A lane's opening, verdict, fix round or merge is a dated line in the lane file.
 - **You never relay between windows.** Anything you are asked to paste names its target window.
 
 ## One shape for every request and answer
@@ -50,11 +50,12 @@ A message between role windows reaches its session but carries no read receipt, 
 | Seat | Talks to |
 | --- | --- |
 | You (CEO) | the CTO |
-| CTO | you, the Team Lead, the Architect |
-| Architect | the CTO and the Team Lead; you, when you ask for a deep view |
-| Team Lead | the CTO, the Architect, its workers and reviewers |
+| CTO | you, the Team Lead, the Architect, its helper |
+| Architect | the CTO and the Team Lead, its helper; you, when you ask for a deep view |
+| Team Lead | the CTO, the Architect, its workers, reviewers and helper |
 | Worker | the Team Lead |
 | Reviewer | the Team Lead |
+| Helper | its own role only |
 
 **A consult's answer** from the Architect holds the answer first; what was read and what was not; the advice, question by question; what each role decides next; and what it leaves unanswered. What became of the advice is added later as dated lines.
 

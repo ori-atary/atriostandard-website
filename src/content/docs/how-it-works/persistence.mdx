@@ -24,7 +24,7 @@ The objective is to preserve continuity without requiring the CEO to repeatedly 
 
 1. **Role active:** context accumulates.
 2. **The short-step line:** from here, start no long step.
-3. **The hand-over line:** stop work and hand over. The role preserves its durable state: decisions, tasks, messages and lessons.
+3. **The hand-over line:** stop work and hand over. The role preserves its durable state: decisions, tasks, messages and lessons. Then it works on in short steps until the compaction.
 4. **The compaction point:** Claude Code compacts the window.
 5. **Reboot the same role,** within the existing session.
 6. **Reconcile state with project reality.** The role restores its durable state and verifies it against Git, pull requests, CI and the board.
@@ -59,7 +59,7 @@ Runtime session ownership is maintained separately from institutional knowledge.
 This distinction allows a role's accumulated knowledge to survive even when its underlying session needs to be replaced.
 
 :::note[Where this stands today]
-In the tested cases, the roles keep their knowledge across compaction. After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the role's first act is to run its role command again. See [Platform support and limitations](../../platform-support/).
+In the tested cases, the roles keep their knowledge across compaction. After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the cover is a rule, not a mechanism: the role's first act is to run its role command again. See [Platform support and limitations](../../platform-support/).
 :::
 
 The surrounding harness is responsible for supporting the actual persistence behaviour. ATRIO does not assume that every agent environment provides the same guarantees.

@@ -41,6 +41,7 @@ export const STANDARD = {
 	description: 'The canonical ATRIO operating standard: the organisation, its authority, its process and its recovery mechanisms.',
 	// The site describes models by tier, never by name, because the names change between releases.
 	tierOnly: [
+		[', with the reference model in brackets', ''],
 		[' (Opus)', ''],
 		[' (Fable)', ''],
 		[' (Sonnet)', ''],

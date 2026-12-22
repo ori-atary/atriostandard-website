@@ -14,12 +14,12 @@ ATRIO is an experimental engineering project. This page says plainly what works 
 
 ## Platform support
 
-Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO's public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share is signed by a live run on Linux in WSL 2 only, in one headless session; two signing runs on Windows 11 did not pass every check. The hand-over of v2.7 and v2.7.1 is signed on Windows 11.
+Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO's public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share has passed every check of a live run on Linux in WSL 2 only, in one headless session; two such runs on Windows 11 did not pass every check. The hand-over of v2.7 and v2.7.1 passed its live run on Windows 11.
 
 | Platform | Installer | Test suite | Roles in real use |
 | --- | --- | --- | --- |
 | Windows 11 with Git for Windows | Seen working live | Passes | Yes |
-| Linux in WSL 2 | Seen working live, before releases | An early suite only | No role window yet; one signed hand-over cycle, headless, and headless trials in a container |
+| Linux in WSL 2 | Seen working live, before releases | An early suite only | No role window yet; one hand-over cycle passed live, headless, and headless trials in a container |
 | Linux | Tests only; an outside review installed a release once | Passes in the public check on Ubuntu, since December 20, 2026 | Not yet |
 | macOS | Tests only | Passes in the public check, since December 21, 2026 | Not yet |
 
@@ -51,7 +51,7 @@ The organisation is designed to survive context compaction and recover from inte
 
 Successful recovery depends on the harness, installed hooks, durable state and the circumstances of an interruption.
 
-After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the role's first act is to run its role command again ([Adopting ATRIO](../docs/adopting/)).
+After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the cover is a rule, not a mechanism: the role's first act is to run its role command again ([Adopting ATRIO](../docs/adopting/#enforcement-said-plainly)).
 
 ### Spending
 
@@ -118,7 +118,7 @@ The organisational philosophy is established. My intention is to evolve it based
 
 The presence of an implementation or test suite does not mean every relevant capability has been independently verified.
 
-## Roadmap: planned, not built
+## Roadmap: planned, not released
 
 None of these is finished or released. They are listed so you know where ATRIO is heading, not as promises with dates.
 
@@ -138,4 +138,4 @@ None of these is finished or released. They are listed so you know where ATRIO i
 
 ---
 
-<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026. The platform lines, the table and what is said of `/atrio` and the plugin follow [docs/facts.md](https://github.com/ori-atary/atrio/blob/8af9f6f/docs/facts.md) at commit 8af9f6f, December 22, 2026.</small>
+<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026. The platform lines, the table and what is said of `/atrio` and the plugin follow [docs/facts.md](https://github.com/ori-atary/atrio/blob/8af9f6f/docs/facts.md) at commit 8af9f6f, December 22, 2026. What is said of a resumed session follows [Adopting ATRIO](../docs/adopting/).</small>
