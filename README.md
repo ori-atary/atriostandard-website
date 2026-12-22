@@ -49,8 +49,8 @@ phrase to the page's `allow` list.
 
 ## Content rules
 
-- Platform status is stated exactly: Windows 11 is the only proven platform; Linux (WSL) has passing installer tests
-  only; macOS is untested.
+- Platform status is stated exactly, as ATRIO's `docs/facts.md`, "Platforms", says it. The short form stands on the home
+  page, Platform support, the Getting started box (`scripts/sync-atrio.mjs`) and `src/llms.ts`: change all four together.
 - Planned work appears only under a section labelled as roadmap.
 - No invented users, testimonials, benchmarks, savings figures or targets.
 - Models are described by tier, not by name.

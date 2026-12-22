@@ -43,7 +43,7 @@ const README_SECTIONS = [
 		description: 'Install ATRIO, set up your installation profile, establish your first Trio and give your CTO a first request.',
 		before: [
 			':::caution[Platform support today]',
-			'Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes in ATRIO\'s public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite; no role has run on Linux yet. macOS is untested. See [Platform support and limitations](../platform-support/).',
+			'Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO\'s public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share has passed every check of a live run on Linux in WSL 2 only, in one headless session; two such runs on Windows 11 did not pass every check. See [Platform support and limitations](../platform-support/).',
 			':::',
 			'',
 		].join('\n'),

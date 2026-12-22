@@ -5,7 +5,7 @@
 <figure class="atrio-figure">
 	<svg class="dg" style="max-width: 34rem" viewBox="0 0 546 512" role="img" aria-labelledby="life-title life-desc" xmlns="http://www.w3.org/2000/svg">
 		<title id="life-title">The context lifecycle of a persistent role</title>
-		<desc id="life-desc">A role works and its context accumulates. At 55% context use it avoids starting another long operation. At 60% it prepares a controlled handover and preserves its durable state: decisions, tasks, messages and lessons. At about 65% the context is compacted automatically. The same role reboots within the existing session, restores its durable state, verifies it against project reality (Git, pull requests, CI and the board), checks in and resumes its responsibilities. Then the cycle starts again.</desc>
+		<desc id="life-desc">A role works and its context accumulates. At the short-step line it starts no long step. At the hand-over line it stops work, hands over and preserves its durable state: decisions, tasks, messages and lessons. At the compaction point Claude Code compacts the window. The same role reboots within the existing session, restores its durable state, verifies it against project reality (Git, pull requests, CI and the board), checks in and resumes its responsibilities. Then the cycle starts again.</desc>
 		<defs>
 			<marker id="life-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 				<path d="M0,0 L10,5 L0,10 z" class="dg-head"></path>
@@ -43,17 +43,17 @@
 		</g>
 		<g>
 			<rect x="40" y="82" width="260" height="50" rx="10" class="dg-box dg-warn"></rect>
-			<text x="170.0" y="103" class="dg-name" text-anchor="middle">55% context use</text>
-			<text x="170.0" y="121" class="dg-sub" text-anchor="middle">Avoid another long operation</text>
+			<text x="170.0" y="103" class="dg-name" text-anchor="middle">Short-step line</text>
+			<text x="170.0" y="121" class="dg-sub" text-anchor="middle">Start no long step</text>
 		</g>
 		<g>
 			<rect x="40" y="154" width="260" height="50" rx="10" class="dg-box dg-warn"></rect>
-			<text x="170.0" y="175" class="dg-name" text-anchor="middle">60% context use</text>
-			<text x="170.0" y="193" class="dg-sub" text-anchor="middle">Prepare a controlled handover</text>
+			<text x="170.0" y="175" class="dg-name" text-anchor="middle">Hand-over line</text>
+			<text x="170.0" y="193" class="dg-sub" text-anchor="middle">Stop work and hand over</text>
 		</g>
 		<g>
 			<rect x="40" y="226" width="260" height="50" rx="10" class="dg-box dg-compact"></rect>
-			<text x="170.0" y="247" class="dg-name" text-anchor="middle">About 65% context use</text>
+			<text x="170.0" y="247" class="dg-name" text-anchor="middle">Compaction point</text>
 			<text x="170.0" y="265" class="dg-sub" text-anchor="middle">Automatic compaction</text>
 		</g>
 		<g>

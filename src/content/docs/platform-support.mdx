@@ -14,14 +14,14 @@ ATRIO is an experimental engineering project. This page says plainly what works 
 
 ## Platform support
 
-Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes in ATRIO's public check on an Ubuntu runner since December 20, 2026, and an outside review in December 2026 ran the installer and the suite; no role has run on Linux yet. macOS is untested.
+Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO's public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share has passed every check of a live run on Linux in WSL 2 only, in one headless session; two such runs on Windows 11 did not pass every check. The hand-over of v2.7 and v2.7.1 passed its live run on Windows 11.
 
 | Platform | Installer | Test suite | Roles in real use |
 | --- | --- | --- | --- |
 | Windows 11 with Git for Windows | Seen working live | Passes | Yes |
-| Linux in WSL 2 | Seen working live, before releases | An early suite only | Not yet |
-| Linux | Run once by an outside review | Passes in the public check on Ubuntu, since December 20, 2026 | Not yet |
-| macOS | Untested | Never run | Not yet |
+| Linux in WSL 2 | Seen working live, before releases | An early suite only | No role window yet; one hand-over cycle passed live, headless, and headless trials in a container |
+| Linux | Tests only; an outside review installed a release once | Passes in the public check on Ubuntu, since December 20, 2026 | Not yet |
+| macOS | Tests only | Passes in the public check, since December 21, 2026 | Not yet |
 
 Other operating systems and agent environments should not be considered supported until their installation and runtime behaviours have been seen working live. The full table, part by part, is in ATRIO's [facts page](../docs/facts/#platforms).
 
@@ -51,6 +51,8 @@ The organisation is designed to survive context compaction and recover from inte
 
 Successful recovery depends on the harness, installed hooks, durable state and the circumstances of an interruption.
 
+After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the cover is a rule, not a mechanism: the role's first act is to run its role command again ([Adopting ATRIO](../docs/adopting/#enforcement-said-plainly)).
+
 ### Spending
 
 The standard defines delegated budgets, spending measurements, escalation and stopping conditions.
@@ -69,7 +71,7 @@ Verified observations and unresolved questions are maintained in [Harness facts]
 
 ### Installation and platform support
 
-The installer runs on Windows and on Linux. Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the suite passes in the public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite; no role has run on Linux yet. macOS is untested.
+The installer runs on Windows and on Linux. Its tests pass on macOS too, where nothing live has run. No real project has been set up by `/atrio` yet: it has run in ATRIO's own repository, as an audit, and in scratch and practice projects. Where each part has been seen to work is under [Platform support](#platform-support).
 
 The installation profile is created from an example and still has to be completed by hand. A fully guided first-time installation and broader platform support remain areas for improvement.
 
@@ -92,6 +94,7 @@ The organisational philosophy is established. My intention is to evolve it based
 - [x] Canonical ATRIO operating standard.
 - [x] `/atrio` organisation setup and audit skill.
 - [x] `/compaction-roleopt` lifecycle management skill.
+- [x] `/roadmap-page` skill.
 - [x] Context gauge implementation and tests.
 - [x] Tool-call guards for roles and sub-agents, with their tests.
 - [x] Installer for Windows and Linux: links the skills, creates the installation profile and uninstalls.
@@ -115,21 +118,19 @@ The organisational philosophy is established. My intention is to evolve it based
 
 The presence of an implementation or test suite does not mean every relevant capability has been independently verified.
 
-## Roadmap: planned, not built
+## Roadmap: planned, not released
 
-None of these exists yet. They are listed so you know where ATRIO is heading, not as promises with dates.
+None of these is finished or released. They are listed so you know where ATRIO is heading, not as promises with dates.
 
 **Being worked on now**
 
-- A fix that keeps each role's guard on after a session is resumed.
-- Research into running on Linux and macOS, and into packaging ATRIO as a plugin.
+- Packaging ATRIO as a plugin. Its sources are in the repository, and the public check builds and installs it; no release publishes it.
 
 **Planned**
 
-- ATRIO working end to end on Linux and macOS, with a public support matrix. macOS will be shown through CI runners.
-- ATRIO as a Claude Code plugin. There is no plugin today; install from the repository as in [Getting started](../getting-started/).
-- A benchmark. None has been run yet.
-- Several team leads in one organisation.
+- ATRIO working end to end on Linux and macOS.
+- ATRIO as a Claude Code plugin. There is no plugin today that you can install; install ATRIO from the repository as in [Getting started](../getting-started/).
+- A benchmark. No result is published yet.
 - A canon of principles for each role.
 - A knowledge home for the Architect.
 - A "Lead trio" for companies.
@@ -137,4 +138,4 @@ None of these exists yet. They are listed so you know where ATRIO is heading, no
 
 ---
 
-<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026. The platform lines and the table follow the README's "Known limitations" and [docs/facts.md](https://github.com/ori-atary/atrio/blob/a23b727a17d916d72433544a23ba7cbc87a9dd89/docs/facts.md#platforms), "Platforms", at commit a23b727, December 20, 2026.</small>
+<small>Known limitations and project status are from the [ATRIO README](https://github.com/ori-atary/atrio/blob/5500af7efb7190fd4ac720538e2515fc83208f95/README.md), December 14, 2026. The platform lines, the table and what is said of `/atrio` and the plugin follow [docs/facts.md](https://github.com/ori-atary/atrio/blob/8af9f6f/docs/facts.md) at commit 8af9f6f, December 22, 2026. What is said of a resumed session follows [Adopting ATRIO](../docs/adopting/).</small>

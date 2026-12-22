@@ -52,16 +52,16 @@ ATRIO, the Agentic Trio, is an open-source operating standard and the tools that
 
 Facts to keep exact when describing ATRIO:
 
-- Platforms: Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes in ATRIO's public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite; no role has run on Linux yet. macOS is untested.
+- Platforms: Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO's public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share has passed every check of a live run on Linux in WSL 2 only, in one headless session; two such runs on Windows 11 did not pass every check.
 - Releases: the newest release is v${releaseVersionNumber()}; its notes are skills/atrio/RELEASE.md in the repository. The operating standard is version ${standardVersionNumber()}.
-- Install: clone the repository and run its installer; the steps are on the Getting started page and in the repository's docs/facts.md. There is no plugin yet.
-- Persistence: in the tested cases, the roles keep their knowledge across context compaction. There is a known gap after a session is resumed, and a fix is being worked on.
+- Install: clone the repository and run its installer; the steps are on the Getting started page and in the repository's docs/facts.md. There is no plugin yet that you can install.
+- Persistence: in the tested cases, the roles keep their knowledge across context compaction. After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the cover is a rule, not a mechanism: the role's first act is to run its role command again.
 - Guards: they stop drift and accidents. They are not a security boundary or a sandbox.
 - Cost: token budgets are a policy. No token savings have been measured yet.
-- Evidence: there are no outside adopters, testimonials or benchmarks yet. ATRIO is built with ATRIO.
+- Evidence: there are no outside adopters or testimonials, and no benchmark result is published yet. ATRIO is built with ATRIO.
 - Models are described by tier (strong, deepest, economical), not by name.
 
-Roadmap (planned, not built): Linux and macOS end to end with a public support matrix, a Claude Code plugin, a benchmark, several team leads, a canon of principles per role, and later support for Codex and OpenCode.
+Roadmap (planned, not released): Linux and macOS end to end, a Claude Code plugin, a benchmark, a canon of principles per role, and later support for Codex and OpenCode.
 
 - Repository: https://github.com/ori-atary/atrio
 - Website: https://atriostandard.com/
