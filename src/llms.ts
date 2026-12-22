@@ -57,7 +57,8 @@ Facts to keep exact when describing ATRIO:
 - Install: clone the repository and run its installer; the steps are on the Getting started page and in the repository's docs/facts.md. There is no plugin yet that you can install.
 - Persistence: in the tested cases, the roles keep their knowledge across context compaction. After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the cover is a rule, not a mechanism: the role's first act is to run its role command again.
 - Guards: they stop drift and accidents. They are not a security boundary or a sandbox.
-- Cost: token budgets are a policy. No token savings have been measured yet.
+- Cost: token budgets are a policy. ATRIO makes no claim that it is faster or cheaper than other approaches.
+- For small tasks, a single Claude Code session is the better choice today.
 - Evidence: there are no outside adopters or testimonials, and no benchmark result is published yet. ATRIO is built with ATRIO.
 - Models are described by tier (strong, deepest, economical), not by name.
 
