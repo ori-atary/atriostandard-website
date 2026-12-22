@@ -43,7 +43,7 @@ export const RELEASE_VERSION = releaseVersionNumber();
 	</Card>
 	<Card title="Recoverable context" icon="random">
 		When a role's context is compacted, it rebuilds its understanding from that state file. This works in the tested
-		cases, and a fix for resumed sessions is in progress.
+		cases; it is not a promise of uninterrupted operation.
 	</Card>
 	<Card title="You keep the wheel" icon="approve-check">
 		The roles plan, delegate and review the work, and the consequential decisions come back to you. You lead instead
@@ -101,11 +101,12 @@ understanding the important decisions behind it, and being able to challenge the
 
 ## Get started
 
-ATRIO's reference implementation is two Claude Code skills, `/atrio` and `/compaction-roleopt`.
+ATRIO's reference implementation is three Claude Code skills (`/atrio`, `/compaction-roleopt` and `/roadmap-page`), a
+context gauge, guards and a merge tool.
 
 <Steps>
 
-1. **Clone ATRIO and run its installer.** It checks your environment, prints its plan and only then links the two
+1. **Clone ATRIO and run its installer.** It checks your environment, prints its plan and only then links the
    skills into Claude Code.
 
 2. **Complete your installation profile.** The installer creates it from an example. You fill in your models, your
@@ -117,9 +118,7 @@ ATRIO's reference implementation is two Claude Code skills, `/atrio` and `/compa
 </Steps>
 
 <Aside type="caution" title="Platform support today">
-	Windows 11 is the only platform with full tests, real use and a signed role cycle. On Linux, the test suite passes
-	in ATRIO's public check on Ubuntu since December 20, 2026, and an outside review ran the installer and the suite;
-	no role has run on Linux yet. macOS is untested. The newest release is v{RELEASE_VERSION}.
+	Windows 11 is the only system ATRIO is used on today. On Linux and macOS, the test suite passes in ATRIO's public check (on Ubuntu since December 20, 2026, and on macOS since December 21), and no role window has been open on either. The hand-over that v2.7.2 and v2.8 share is signed by a live run on Linux in WSL 2 only, in one headless session; two signing runs on Windows 11 did not pass every check. The newest release is v{RELEASE_VERSION}.
 	[See platform support and limitations](platform-support/).
 </Aside>
 

@@ -23,9 +23,9 @@ The objective is to preserve continuity without requiring the CEO to repeatedly 
 <Steps>
 
 1. **Role active:** context accumulates.
-2. **55% context use:** avoid starting another long operation.
-3. **60% context use:** prepare a controlled handover. The role preserves its durable state: decisions, tasks, messages and lessons.
-4. **About 65% context use:** automatic compaction.
+2. **The short-step line:** from here, start no long step.
+3. **The hand-over line:** stop work and hand over. The role preserves its durable state: decisions, tasks, messages and lessons.
+4. **The compaction point:** Claude Code compacts the window.
 5. **Reboot the same role,** within the existing session.
 6. **Reconcile state with project reality.** The role restores its durable state and verifies it against Git, pull requests, CI and the board.
 7. **Check in and resume responsibilities.** The cycle starts again.
@@ -38,8 +38,9 @@ Each leadership role periodically preserves its operational
 state, undergoes context compaction, reconstructs its
 understanding and resumes work within the same session.
 
-Thresholds and recovery behaviour depend on the validated
-harness configuration.
+The lines are token amounts set down from the window's auto-compact setting. At a setting of 400,000 tokens they are
+280,000, 330,000 and 366,000. The numbers, and where they come from, are in the [facts](../../docs/facts/#prerequisites).
+
 ## What survives a handover?
 
 Each persistent role maintains its own durable state file, including relevant:
@@ -58,7 +59,7 @@ Runtime session ownership is maintained separately from institutional knowledge.
 This distinction allows a role's accumulated knowledge to survive even when its underlying session needs to be replaced.
 
 :::note[Where this stands today]
-In the tested cases, the roles keep their knowledge across compaction. There is a known gap after a session is resumed, and a fix is being worked on. See [Platform support and limitations](../../platform-support/).
+In the tested cases, the roles keep their knowledge across compaction. After a session is resumed, a role's guard stays on only where the project's settings run it; elsewhere the role's first act is to run its role command again. See [Platform support and limitations](../../platform-support/).
 :::
 
 The surrounding harness is responsible for supporting the actual persistence behaviour. ATRIO does not assume that every agent environment provides the same guarantees.
@@ -95,4 +96,4 @@ The intention is for the organisation to become more capable over time without b
 
 ---
 
-<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The state file between hand-overs and the hold follow [the Standard](../../standard/) as of version 2.6, December 15, 2026.</small>
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The context lines, the state file between hand-overs and the hold follow [the Standard](../../standard/) as of version 2.8, December 22, 2026.</small>

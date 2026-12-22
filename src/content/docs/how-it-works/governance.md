@@ -92,4 +92,4 @@ The objective is not to remove the human from software engineering. It is to mak
 
 ---
 
-<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The authority table and the paragraph under it follow [the Standard](../../standard/) as of version 2.6, December 15, 2026.</small>
+<small>From the [ATRIO README](https://github.com/ori-atary/atrio/blob/ef68c9d3520669df3acfa46047ccbd47c235f08c/README.md), December 12, 2026. The authority table and the paragraph under it follow [the Standard](../../standard/) as of version 2.8, December 22, 2026.</small>

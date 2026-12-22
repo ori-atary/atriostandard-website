@@ -46,8 +46,8 @@ export const STANDARD = {
 		[' (Sonnet)', ''],
 		[' (Haiku)', ''],
 		['on Opus', 'on the strong tier'],
-		['(model: sonnet)', '(model: economical tier)'],
-		['(model: opus)', '(model: strong tier)'],
+		['(model: sonnet', '(model: economical tier'],
+		['(model: opus', '(model: strong tier'],
 	],
 	tierNote:
 		'On this site, the model names that the file gives beside each tier are left out, and models are described by tier only (strong, deepest, economical), because the names change between releases. The repository file names the current reference models.',
@@ -88,6 +88,9 @@ export const DOC_GROUPS = [
 				src: 'docs/facts.md',
 				title: 'ATRIO: the facts',
 				description: 'The short, exact facts about ATRIO: what it is, its version, prerequisites, install, platform status and limitations.',
+				// One line names the model a trial ran on.
+				tierOnly: [['on Opus 5.6', 'on the strong tier']],
+				tierNote: 'On this site, a model name in it is replaced by its tier, because model names change between releases.',
 			},
 			{
 				src: 'docs/adopting.md',

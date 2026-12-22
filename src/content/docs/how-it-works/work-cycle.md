@@ -36,7 +36,7 @@ No role turns its own findings into new work. A finding goes to the backlog, and
 
 ## Work in progress
 
-- A Team Lead holds **one brief at a time**. It takes the next when its brief reaches engineering acceptance, or when every lane of it waits on someone else.
+- Each Team Lead holds **one brief at a time**. It takes the next when its brief reaches engineering acceptance, or when every lane of it waits on someone else.
 - Two briefs run side by side only when the CTO says so, and the CTO says so only when they share no code path.
 - Inside a brief, lanes run side by side when they share no file. Merges are serial.
 
@@ -62,6 +62,6 @@ The board is the organisation's written record. Its rules:
 6. **Your page** is about 60 lines, kept by the CTO: the milestone and what remains to it, what is blocked, the decisions waiting for you with recommendations, the risks, spend against the grant, and when it was last refreshed. It cites ids and restates nothing.
 7. **A cap is held by a check the project runs,** at each role's boot and in CI where there is one.
 
-`/atrio` sets up this board in a project: the backlog, your page, the folders for briefs, reviews and decisions, a state file for each role, and the templates for the records that pass between the roles. This step is built and tested in scratch projects; it has not yet been through a live adoption. See [Briefs, messages and handoffs](../handoffs/) and [Adopting ATRIO](../../docs/adopting/).
+`/atrio` sets up this board in a project: the backlog, your page, the project's charter, the folders for briefs, reviews and decisions, a state file for each role, and the templates for the records that pass between the roles. It has run in scratch and practice projects; no real project has been set up by it yet. See [Briefs, messages and handoffs](../handoffs/) and [Adopting ATRIO](../../docs/adopting/).
 
-<small>Summarised from [the Standard](../../standard/) as of version 2.6, December 15, 2026. The Standard is the text that binds.</small>
+<small>Summarised from [the Standard](../../standard/) as of version 2.8, December 22, 2026. The Standard is the text that binds.</small>
